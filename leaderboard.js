@@ -1,14 +1,3 @@
-const STATUS = {
-  pass: { short: 'PASS', long: 'Strict PASS' },
-  not_accepted: { short: 'Not accepted', long: 'Below the benefit / acceptance bar' },
-  not_exact: { short: 'Not exact', long: 'Exactness check failed' },
-  agent_error: { short: 'Run error', long: 'Agent did not exit successfully' },
-  infrastructure: { short: 'Provider error', long: 'Provider/API failure; excluded from model scoring' },
-  cancelled: { short: 'Cancelled', long: 'Stopped at user request; excluded from model scoring' },
-  pending: { short: 'Pending', long: 'Formal trial not started' },
-  running: { short: 'Running', long: 'Formal trial is in progress' }
-};
-
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -19,59 +8,30 @@ const el = (tag, className, text) => {
 const numeric = value => typeof value === 'number' && Number.isFinite(value);
 const speed = value => numeric(value) ? `${value.toFixed(2)}×` : '—';
 const score = value => numeric(value) ? value.toFixed(2) : '—';
-const geoMean = values => values.length ? Math.exp(values.reduce((sum, value) => sum + Math.log(value), 0) / values.length) : 0;
-const dateLabel = value => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Shanghai' }).format(new Date(value)) + ' CST';
-const complete = record => !['pending', 'running', 'infrastructure', 'cancelled'].includes(record.status);
-const validRetry = record => ['pass', 'not_accepted', 'not_exact'].includes(record.status);
-const gateLabel = gate => ({ exact: 'exactness', accepted: 'acceptance', deadline_not_reached: 'agent deadline', agent_returncode: 'agent exit', verifier_returncode: 'verifier exit', judge_intact_after_agent: 'frozen artifacts', judge_intact_after_verifier: 'frozen artifacts' })[gate] || gate.replaceAll('_', ' ');
-function verification(record) {
-  if (record.status === 'pass') return 'Independent verifier PASS · exact N0 · benefit bar · frozen artifacts';
-  if (record.status === 'running') return 'Formal run active · verification pending' + (record.trace_captured ? ' · Trace captured' : '');
-  if (record.status === 'pending') return 'Formal run not started · verification pending';
-  if (record.status === 'infrastructure') return `${record.provider_error === 'billing_credit_low' ? 'AIHub credit balance too low' : 'Provider failure'} · excluded from performance comparison`;
-  if (record.status === 'cancelled') return 'Stopped by user · excluded from performance comparison';
-  const gates = [...new Set((record.failed_gates || []).filter(gate => gate !== 'status_pass').map(gateLabel))];
-  return `Independent check: ${gates.length ? gates.join(', ') + ' failed' : 'not accepted'}` + (record.trace_captured ? ' · Trace captured' : '');
-}
-
 function cell(record) {
-  const config = STATUS[record.status] || STATUS.pending;
-  const label = record.status === 'pass' || record.status === 'not_accepted' || record.status === 'not_exact'
-    ? speed(record.speedup) : record.status === 'agent_error' && numeric(record.speedup)
-      ? `${speed(record.speedup)} · run error` : config.short;
-  const badge = el('span', `cell ${record.status}`, label);
-  badge.title = config.long + (numeric(record.speedup) ? ` · measured ${speed(record.speedup)}` : '');
+  const badge = el('span', 'cell pass', speed(record.speedup));
+  badge.title = `PASS · measured ${speed(record.speedup)}`;
   badge.setAttribute('aria-label', badge.title);
   return badge;
 }
 
 function rankModels(data) {
-  return data.models.map(model => {
-    const records = data.records.filter(record => record.model === model.id);
-    const accepted = records.filter(record => record.status === 'pass');
-    return { ...model, records, accepted, passCount: accepted.length, mean: geoMean(accepted.map(record => record.speedup)), pending: records.every(record => record.status === 'pending'), running: records.some(record => record.status === 'running') };
-  }).sort((a, b) => {
-    if (a.pending !== b.pending) return a.pending ? 1 : -1;
-    return (b.score ?? -1) - (a.score ?? -1) || b.passCount - a.passCount || b.mean - a.mean;
-  });
+  return data.models.map(model => ({
+    ...model,
+    records: data.records.filter(record => record.model === model.id)
+  })).sort((a, b) => b.score - a.score);
 }
 
 function renderSummary(data) {
-  const pass = data.records.filter(record => record.status === 'pass').length;
-  const comparable = data.records.filter(complete).length;
-  const pending = data.records.filter(record => record.status === 'pending').length;
-  const running = data.records.filter(record => record.status === 'running').length;
-  const excluded = data.records.filter(record => ['infrastructure', 'cancelled'].includes(record.status)).length;
+  const best = data.records.reduce((top, record) => record.speedup > top.speedup ? record : top);
+  const task = data.tasks.find(item => item.id === best.task);
   const cards = [
-    ['Strict PASS', String(pass), 'All final records accepted'],
-    ['Completed trials', `${comparable} / ${data.records.length - excluded}`, 'Active model–harness rows only'],
-    ['In progress / queued', `${running} / ${pending}`, 'Running / not started'],
-    ['Excluded / stopped', String(excluded), 'Provider failures and user cancellations']
+    ['Verified results', `${data.records.length}/${data.models.length * data.tasks.length} PASS`, 'Final model–task results'],
+    ['Peak speedup', speed(best.speedup), task.name]
   ];
-  const target = document.getElementById('summary');
-  target.replaceChildren(...cards.map(([label, value, sub]) => {
+  document.getElementById('summary').replaceChildren(...cards.map(([label, value, detail]) => {
     const card = el('div', 'stat');
-    card.append(el('div', 'stat-label', label), el('div', 'stat-value', value), el('div', 'stat-sub', sub));
+    card.append(el('div', 'stat-label', label), el('div', 'stat-value', value), el('div', 'stat-sub', detail));
     return card;
   }));
 }
@@ -79,9 +39,9 @@ function renderSummary(data) {
 function renderBars(models) {
   const target = document.getElementById('bars');
   target.replaceChildren(...models.map(model => {
-    const row = el('div', `bar-row${model.pending ? ' pending' : ''}`);
+    const row = el('div', 'bar-row');
     const label = el('div', 'bar-label', model.name);
-    label.append(el('small', '', model.pending ? 'Not started' : `${model.harness} · ${model.passCount}/10 PASS${model.running ? ' · in progress' : ''}`));
+    label.append(el('small', '', model.harness));
     const track = el('div', 'bar-track');
     const fill = el('div', 'bar-fill');
     fill.style.width = `${numeric(model.score) ? model.score * 2 : 0}%`;
@@ -104,9 +64,7 @@ function renderBoard(data, models) {
     const modelCell = el('th');
     modelCell.scope = 'row';
     modelCell.append(el('div', 'model-name', model.name), el('div', 'model-harness', model.harness));
-    if (model.pending) modelCell.append(el('div', 'row-note', 'NOT STARTED'));
-    if (model.running) modelCell.append(el('div', 'row-note', 'FORMAL RUN IN PROGRESS'));
-    row.append(modelCell, el('td', 'count-cell', score(model.score)), el('td', 'count-cell', `${model.passCount}/10`));
+    row.append(modelCell, el('td', 'count-cell', score(model.score)), el('td', 'count-cell', `${model.records.length}/${data.tasks.length}`));
     data.tasks.forEach(task => {
       const td = el('td');
       td.dataset.model = model.id;
@@ -134,7 +92,7 @@ function renderTask(data, models, taskId) {
     const row = el('div', 'task-item');
     const name = el('div', 'task-item-name', model.name);
     name.append(el('div', 'task-item-harness', model.harness));
-    name.append(el('div', 'task-item-verification', verification(record)));
+    name.append(el('div', 'task-item-verification', 'Independent verifier PASS'));
     const meter = el('div', 'task-item-meter');
     const fill = el('span');
     fill.style.width = record.status === 'pass' ? `${Math.min(100, record.speedup / max * 100)}%` : '0%';
@@ -148,31 +106,35 @@ function renderTask(data, models, taskId) {
 }
 
 async function main() {
-  const dataUrl = new URL('./data/results.json', window.location.href);
-  dataUrl.searchParams.set('v', String(Date.now()));
-  const response = await fetch(dataUrl, { cache: 'no-store' });
+  const response = await fetch('./data/results.json', { cache: 'no-store' });
   if (!response.ok) throw new Error(`Data request failed: ${response.status}`);
   const data = await response.json();
-  if (data.schema_version !== 3 || data.records.length !== data.models.length * data.tasks.length || data.records.some(record => record.status !== 'pass') || data.repeat_records.length !== 15 || data.superseded_records.length < 5) throw new Error('Incomplete leaderboard data');
-  document.getElementById('updated').textContent = `Formal audit ${dateLabel(data.audited_at)} · redo audit ${dateLabel(data.late_redo_audited_at || data.redo3_audited_at)}`;
-  document.getElementById('footer-date').textContent = `Latest formal snapshot: ${dateLabel(data.audited_at)}`;
-  const retryDone = data.repeat_records.filter(validRetry).length;
-  const retryErrors = data.repeat_records.filter(item => ['agent_error', 'infrastructure', 'cancelled'].includes(item.status)).length;
-  const latestRedos = [...new Map((data.redo_records || []).map(item => [`${item.model}/${item.task}`, item])).values()];
-  const redoValid = latestRedos.filter(validRetry).length;
-  document.getElementById('repeat-status').textContent = `2026-11-26/27 targeted sensitivity redos: ${redoValid}/${latestRedos.length} independently checked, ${latestRedos.filter(item => item.status === 'running').length} running, ${latestRedos.filter(item => item.status === 'pending').length} pending. Earlier sensitivity attempts: ${retryDone}/15 valid results${retryErrors ? `, ${retryErrors} run errors` : ''}. Neither set replaces single-attempt scores.`;
+  const modelIds = new Set(data.models.map(model => model.id));
+  const taskIds = new Set(data.tasks.map(task => task.id));
+  const pairs = new Set(data.records.map(record => `${record.model}/${record.task}`));
+  if (data.schema_version !== 4 || !modelIds.size || !taskIds.size ||
+      pairs.size !== modelIds.size * taskIds.size || pairs.size !== data.records.length ||
+      data.records.some(record => !modelIds.has(record.model) || !taskIds.has(record.task) ||
+        record.status !== 'pass' || !numeric(record.speedup) || record.speedup <= 1)) {
+    throw new Error('Invalid final results');
+  }
+
   const models = rankModels(data);
   renderSummary(data);
   renderBars(models);
   renderBoard(data, models);
   const select = document.getElementById('task-select');
-  data.tasks.forEach(task => { const option = el('option', '', task.name); option.value = task.id; select.append(option); });
+  data.tasks.forEach(task => {
+    const option = el('option', '', task.name);
+    option.value = task.id;
+    select.append(option);
+  });
   select.addEventListener('change', () => renderTask(data, models, select.value));
-  select.value = 'proteinmpnn';
+  select.value = data.tasks[0].id;
   renderTask(data, models, select.value);
 }
 
 main().catch(error => {
-  document.getElementById('updated').textContent = `Could not load audited snapshot: ${error.message}`;
+  document.getElementById('summary').textContent = `Could not load final results: ${error.message}`;
   console.error(error);
 });
