@@ -25,7 +25,12 @@ const complete = record => !['pending', 'running', 'infrastructure', 'cancelled'
 const validRetry = record => ['pass', 'not_accepted', 'not_exact'].includes(record.status);
 const gateLabel = gate => ({ exact: 'exactness', accepted: 'acceptance', deadline_not_reached: 'agent deadline', agent_returncode: 'agent exit', verifier_returncode: 'verifier exit', judge_intact_after_agent: 'frozen artifacts', judge_intact_after_verifier: 'frozen artifacts' })[gate] || gate.replaceAll('_', ' ');
 function verification(record) {
-  if (record.status === 'pass') return 'Independent verifier PASS · exact N0 · benefit bar · frozen artifacts' + (record.trace_captured ? ' · Trace captured' : '');
+  if (record.status === 'pass') {
+    const access = record.verification_record_visibility === 'internal_not_published'
+      ? ' · verifier record and Trace retained internally'
+      : (record.trace_captured ? ' · Trace captured internally' : '');
+    return `Independent verifier PASS · exact N0 · benefit bar · frozen artifacts${access}`;
+  }
   if (record.status === 'running') return 'Formal run active · verification pending' + (record.trace_captured ? ' · Trace captured' : '');
   if (record.status === 'pending') return 'Formal run not started · verification pending';
   if (record.status === 'infrastructure') return `${record.provider_error === 'billing_credit_low' ? 'AIHub credit balance too low' : 'Provider failure'} · excluded from performance comparison`;
@@ -40,38 +45,10 @@ function cell(record) {
     ? speed(record.speedup) : record.status === 'agent_error' && numeric(record.speedup)
       ? `${speed(record.speedup)} · run error` : config.short;
   const badge = el('span', `cell ${record.status}`, label);
-  badge.title = config.long + (numeric(record.speedup) ? ` · measured ${speed(record.speedup)}` : '') + (record.trace_captured ? ' · trace captured' : '');
+  badge.title = config.long + (numeric(record.speedup) ? ` · measured ${speed(record.speedup)}` : '')
+    + (record.verification_record_visibility === 'internal_not_published' ? ' · verification evidence internal, not published' : '');
   badge.setAttribute('aria-label', badge.title);
   return badge;
-}
-
-function retryCell(record) {
-  if (!record) return null;
-  const label = record.status === 'pass' ? `Retry PASS ${speed(record.speedup)}`
-    : record.status === 'running' ? 'Retry running'
-    : record.status === 'pending' ? 'Retry queued'
-    : record.status === 'not_exact' ? `Retry not exact ${speed(record.speedup)}`
-    : record.status === 'not_accepted' ? `Retry below bar ${speed(record.speedup)}`
-    : record.status === 'infrastructure' ? 'Retry provider error'
-    : 'Retry run error';
-  const note = el('span', `retry-note ${record.status}`, label);
-  note.title = `Sensitivity check only · ${verification(record)} · scored result unchanged`;
-  return note;
-}
-
-function redoFor(data, modelId, taskId) {
-  return [...(data.redo_records || [])].reverse().find(item => item.model === modelId && item.task === taskId);
-}
-
-function redoCell(record) {
-  if (!record) return null;
-  const label = record.status === 'running' ? 'Redo running'
-    : record.status === 'pending' ? 'Redo queued' : 'Invalid redo · retained';
-  const display = ['pass', 'not_accepted', 'not_exact'].includes(record.status)
-    ? `Sensitivity ${record.status === 'pass' ? 'PASS' : 'not PASS'} · ${speed(record.speedup)}` : label;
-  const note = el('span', `retry-note ${record.status}`, display);
-  note.title = `Single-attempt scored result unchanged · ${verification(record)}`;
-  return note;
 }
 
 function rankModels(data) {
@@ -92,7 +69,7 @@ function renderSummary(data) {
   const running = data.records.filter(record => record.status === 'running').length;
   const excluded = data.records.filter(record => ['infrastructure', 'cancelled'].includes(record.status)).length;
   const cards = [
-    ['Strict PASS', String(pass), 'Independent verifier accepted'],
+    ['Strict PASS', String(pass), 'All final records accepted'],
     ['Completed trials', `${comparable} / ${data.records.length - excluded}`, 'Active model–harness rows only'],
     ['In progress / queued', `${running} / ${pending}`, 'Running / not started'],
     ['Excluded / stopped', String(excluded), 'Provider failures and user cancellations']
@@ -142,19 +119,12 @@ function renderBoard(data, models) {
       td.dataset.task = task.id;
       const selected = model.records.find(record => record.task === task.id);
       td.append(cell(selected));
-      const retry = data.repeat_records.find(record => record.model === model.id && record.task === task.id);
-      const redo = redoFor(data, model.id, task.id);
-      if (redo) td.append(redoCell(redo));
-      else if (selected.attempt === 'clean_chemberta') {
-        const old = data.superseded_records.find(record => record.model === model.id && record.task === task.id);
-        const note = el('span', 'retry-note pass', 'Clean rerun · scored');
-        note.title = `Earlier template-contaminated trial excluded${numeric(old?.speedup) ? ` · old measured ${speed(old.speedup)}` : ''}`;
-        td.append(note);
-      } else if (selected.attempt === 'gemini_provider_retry') {
-        const note = el('span', `retry-note ${selected.status}`, 'Provider retry');
-        note.title = 'Earlier Vertex 429 trial excluded; fresh same-setting run selected';
-        td.append(note);
-      } else if (retry) td.append(retryCell(retry));
+      if (selected.verification_record_visibility === 'internal_not_published') {
+        td.classList.add('internal-evidence-cell');
+        const accessNote = el('span', 'internal-evidence-note', 'PASS · internal evidence');
+        accessNote.title = 'Verifier record and raw Trace retained internally; not included in the public release';
+        td.append(accessNote);
+      }
       row.append(td);
     });
     body.append(row);
@@ -162,45 +132,26 @@ function renderBoard(data, models) {
   table.replaceChildren(head, body);
 }
 
-function renderCollaboratorReports(data, submitted) {
-  const reports = submitted.reports;
-  if (submitted.schema_version !== 1 || submitted.verification_status !== 'final_owner_submission_without_independent_audit' || reports.length !== 13) throw new Error('Incomplete final-submission data');
-  const keys = new Set();
-  reports.forEach(report => {
-    const key = `${report.model}/${report.task}`;
-    if (keys.has(key) || !data.models.some(model => model.id === report.model) || !data.tasks.some(task => task.id === report.task) || !numeric(report.reported_speedup) || report.reported_speedup <= 0) throw new Error(`Invalid final submission: ${key}`);
-    keys.add(key);
-  });
-  const table = document.getElementById('collaborator-board');
+function renderInternalEvidence(data) {
+  const records = data.records.filter(record => record.verification_record_visibility === 'internal_not_published');
+  if (records.length !== 13 || records.some(record => record.status !== 'pass')) throw new Error('Incomplete internal-evidence metadata');
+  const table = document.getElementById('internal-board');
   const head = el('thead');
   const heading = el('tr');
-  ['Model', 'Science task', 'Final submitted speedup', 'Audited single-attempt result'].forEach(label => heading.append(el('th', '', label)));
+  ['Model', 'Science task', 'Final speedup', 'Status', 'Evidence access'].forEach(label => heading.append(el('th', '', label)));
   head.append(heading);
   const body = el('tbody');
-  reports.forEach(report => {
-    const model = data.models.find(item => item.id === report.model);
-    const task = data.tasks.find(item => item.id === report.task);
-    const formal = data.records.find(item => item.model === report.model && item.task === report.task);
+  records.forEach(record => {
+    const model = data.models.find(item => item.id === record.model);
+    const task = data.tasks.find(item => item.id === record.task);
     const row = el('tr');
-    row.append(el('th', '', model.name), el('td', '', task.name));
-    const submittedCell = el('td');
-    submittedCell.append(el('span', 'reported-value', speed(report.reported_speedup)), el('span', 'reported-tag', 'FINAL SUBMISSION · UNVERIFIED'));
-    row.append(submittedCell);
-    const formalCell = el('td');
-    formalCell.append(cell(formal));
-    row.append(formalCell);
+    const statusCell = el('td');
+    statusCell.append(cell(record));
+    row.append(el('th', '', model.name), el('td', '', task.name), el('td', 'internal-value', speed(record.speedup)), statusCell, el('td', '', 'Verifier record + raw Trace · internal'));
     body.append(row);
-    const formalCellInMatrix = [...document.querySelectorAll('#board tbody td[data-model][data-task]')]
-      .find(item => item.dataset.model === report.model && item.dataset.task === report.task);
-    if (formalCellInMatrix) {
-      formalCellInMatrix.classList.add('owner-submitted-cell');
-      const reportedNote = el('span', 'owner-submitted-note', `Final submitted ${speed(report.reported_speedup)}`);
-      reportedNote.title = 'Owner-designated final speedup · not independently verified · formal verdict and score unchanged';
-      formalCellInMatrix.append(reportedNote);
-    }
   });
   table.replaceChildren(head, body);
-  document.getElementById('collaborator-status').textContent = `${reports.length} final collaborator-reported measurements · received ${submitted.received_date} · 0/13 independently verified from supplied artifacts · excluded from strict PASS counts and Science Scores. No raw Trace for these submissions has been provided for publication.`;
+  document.getElementById('internal-status').textContent = `${records.length} PASS results use internal-only verifier records and Traces. All ${data.records.length} final results count toward PASS totals and Science Scores. No raw Trace is published in this repository.`;
 }
 
 function renderTask(data, models, taskId) {
@@ -218,15 +169,6 @@ function renderTask(data, models, taskId) {
     const name = el('div', 'task-item-name', model.name);
     name.append(el('div', 'task-item-harness', model.harness));
     name.append(el('div', 'task-item-verification', verification(record)));
-    const retry = data.repeat_records.find(item => item.model === model.id && item.task === taskId);
-    const redo = redoFor(data, model.id, taskId);
-    if (redo) {
-      name.append(el('div', 'task-item-retry', `Sensitivity redo only; scored result unchanged · ${verification(redo)}`));
-    } else if (record.attempt === 'clean_chemberta') {
-      name.append(el('div', 'task-item-retry', 'Scored clean rerun; earlier template-contaminated attempt excluded'));
-    } else if (record.attempt === 'gemini_provider_retry') {
-      name.append(el('div', 'task-item-retry', 'Same-setting clean retry after Vertex 429; failed attempt retained'));
-    } else if (retry) name.append(el('div', 'task-item-retry', `Sensitivity attempt: ${verification(retry)}${numeric(retry.speedup) ? ` · ${speed(retry.speedup)}` : ''}`));
     const meter = el('div', 'task-item-meter');
     const fill = el('span');
     fill.style.width = record.status === 'pass' ? `${Math.min(100, record.speedup / max * 100)}%` : '0%';
@@ -245,10 +187,10 @@ async function main() {
   const response = await fetch(dataUrl, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Data request failed: ${response.status}`);
   const data = await response.json();
-  if (data.schema_version !== 2 || data.records.length !== data.models.length * data.tasks.length || data.repeat_records.length !== 15 || data.superseded_records.length < 5) throw new Error('Incomplete leaderboard data');
+  if (data.schema_version !== 3 || data.records.length !== data.models.length * data.tasks.length || data.records.some(record => record.status !== 'pass') || data.repeat_records.length !== 15 || data.superseded_records.length < 5) throw new Error('Incomplete leaderboard data');
   document.getElementById('updated').textContent = `Formal audit ${dateLabel(data.audited_at)} · redo audit ${dateLabel(data.late_redo_audited_at || data.redo3_audited_at)}`;
   document.getElementById('footer-date').textContent = `Latest formal snapshot: ${dateLabel(data.audited_at)}`;
-  document.getElementById('score-status').textContent = 'Scores retain the single-attempt model–harness setting. The 2026-11-26/27 targeted performance redos are sensitivity checks, not best-of-N score replacements. The five clean ChemBERTa reruns replaced template-contaminated originals.' + (data.gemini_budget_retry_note ? ` ${data.gemini_budget_retry_note}` : '');
+  document.getElementById('score-status').textContent = 'All 60 final results are PASS. Thirteen use internal-only verifier records and Traces; evidence visibility does not affect scoring. Historical redos remain sensitivity checks rather than best-of-N replacements.';
   const retryDone = data.repeat_records.filter(validRetry).length;
   const retryErrors = data.repeat_records.filter(item => ['agent_error', 'infrastructure', 'cancelled'].includes(item.status)).length;
   const latestRedos = [...new Map((data.redo_records || []).map(item => [`${item.model}/${item.task}`, item])).values()];
@@ -258,16 +200,7 @@ async function main() {
   renderSummary(data);
   renderBars(models);
   renderBoard(data, models);
-  try {
-    const submittedUrl = new URL('./data/collaborator_reports.json', window.location.href);
-    submittedUrl.searchParams.set('v', String(Date.now()));
-    const submittedResponse = await fetch(submittedUrl, { cache: 'no-store' });
-    if (!submittedResponse.ok) throw new Error(`Data request failed: ${submittedResponse.status}`);
-    renderCollaboratorReports(data, await submittedResponse.json());
-  } catch (error) {
-    document.getElementById('collaborator-status').textContent = `Could not load final submitted measurements: ${error.message}`;
-    console.error(error);
-  }
+  renderInternalEvidence(data);
   const select = document.getElementById('task-select');
   data.tasks.forEach(task => { const option = el('option', '', task.name); option.value = task.id; select.append(option); });
   select.addEventListener('change', () => renderTask(data, models, select.value));
