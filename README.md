@@ -28,8 +28,8 @@ means that a Trace exists in the internal evaluation record; it is not a link
 to an open-source Trace.
 
 For 13 entries, `verification_record_visibility` is set to
-`internal_not_published`. The leaderboard labels these entries as PASS with
-internal evidence rather than as unverified submissions.
+`internal_not_published`. The field documents which verifier records are
+retained internally.
 
 ## Score
 
