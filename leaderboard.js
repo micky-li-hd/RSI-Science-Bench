@@ -138,6 +138,8 @@ function renderBoard(data, models) {
     row.append(modelCell, el('td', 'count-cell', score(model.score)), el('td', 'count-cell', `${model.passCount}/10`));
     data.tasks.forEach(task => {
       const td = el('td');
+      td.dataset.model = model.id;
+      td.dataset.task = task.id;
       const selected = model.records.find(record => record.task === task.id);
       td.append(cell(selected));
       const retry = data.repeat_records.find(record => record.model === model.id && record.task === task.id);
@@ -158,6 +160,47 @@ function renderBoard(data, models) {
     body.append(row);
   });
   table.replaceChildren(head, body);
+}
+
+function renderCollaboratorReports(data, submitted) {
+  const reports = submitted.reports;
+  if (submitted.schema_version !== 1 || submitted.verification_status !== 'final_owner_submission_without_independent_audit' || reports.length !== 13) throw new Error('Incomplete final-submission data');
+  const keys = new Set();
+  reports.forEach(report => {
+    const key = `${report.model}/${report.task}`;
+    if (keys.has(key) || !data.models.some(model => model.id === report.model) || !data.tasks.some(task => task.id === report.task) || !numeric(report.reported_speedup) || report.reported_speedup <= 0) throw new Error(`Invalid final submission: ${key}`);
+    keys.add(key);
+  });
+  const table = document.getElementById('collaborator-board');
+  const head = el('thead');
+  const heading = el('tr');
+  ['Model', 'Science task', 'Final submitted speedup', 'Audited single-attempt result'].forEach(label => heading.append(el('th', '', label)));
+  head.append(heading);
+  const body = el('tbody');
+  reports.forEach(report => {
+    const model = data.models.find(item => item.id === report.model);
+    const task = data.tasks.find(item => item.id === report.task);
+    const formal = data.records.find(item => item.model === report.model && item.task === report.task);
+    const row = el('tr');
+    row.append(el('th', '', model.name), el('td', '', task.name));
+    const submittedCell = el('td');
+    submittedCell.append(el('span', 'reported-value', speed(report.reported_speedup)), el('span', 'reported-tag', 'FINAL SUBMISSION · UNVERIFIED'));
+    row.append(submittedCell);
+    const formalCell = el('td');
+    formalCell.append(cell(formal));
+    row.append(formalCell);
+    body.append(row);
+    const formalCellInMatrix = [...document.querySelectorAll('#board tbody td[data-model][data-task]')]
+      .find(item => item.dataset.model === report.model && item.dataset.task === report.task);
+    if (formalCellInMatrix) {
+      formalCellInMatrix.classList.add('owner-submitted-cell');
+      const reportedNote = el('span', 'owner-submitted-note', `Final submitted ${speed(report.reported_speedup)}`);
+      reportedNote.title = 'Owner-designated final speedup · not independently verified · formal verdict and score unchanged';
+      formalCellInMatrix.append(reportedNote);
+    }
+  });
+  table.replaceChildren(head, body);
+  document.getElementById('collaborator-status').textContent = `${reports.length} final collaborator-reported measurements · received ${submitted.received_date} · 0/13 independently verified from supplied artifacts · excluded from strict PASS counts and Science Scores. No raw Trace for these submissions has been provided for publication.`;
 }
 
 function renderTask(data, models, taskId) {
@@ -215,6 +258,16 @@ async function main() {
   renderSummary(data);
   renderBars(models);
   renderBoard(data, models);
+  try {
+    const submittedUrl = new URL('./data/collaborator_reports.json', window.location.href);
+    submittedUrl.searchParams.set('v', String(Date.now()));
+    const submittedResponse = await fetch(submittedUrl, { cache: 'no-store' });
+    if (!submittedResponse.ok) throw new Error(`Data request failed: ${submittedResponse.status}`);
+    renderCollaboratorReports(data, await submittedResponse.json());
+  } catch (error) {
+    document.getElementById('collaborator-status').textContent = `Could not load final submitted measurements: ${error.message}`;
+    console.error(error);
+  }
   const select = document.getElementById('task-select');
   data.tasks.forEach(task => { const option = el('option', '', task.name); option.value = task.id; select.append(option); });
   select.addEventListener('change', () => renderTask(data, models, select.value));

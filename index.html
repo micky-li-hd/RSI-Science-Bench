@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RSI-Science-Bench formal model × harness results across ten science training workloads.">
   <title>Leaderboard · RSI-Science-Bench</title>
-  <link rel="stylesheet" href="styles.css?v=20261124-retry">
-  <script src="leaderboard.js?v=20261126-v1-final" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261130-collaborator">
+  <script src="leaderboard.js?v=20261130-collaborator" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -15,6 +15,7 @@
       <nav aria-label="Main navigation">
         <a href="#overview">Overview</a>
         <a href="#matrix">Matrix</a>
+        <a href="#collaborator">Follow-up</a>
         <a href="#task-view">Per task</a>
         <a href="#method">Method</a>
       </nav>
@@ -42,20 +43,27 @@
 
       <section id="matrix" aria-labelledby="matrix-title">
         <div class="section-head"><span class="section-label">§ 02&nbsp; MODEL × TASK</span><h2 id="matrix-title">Formal result matrix</h2></div>
-        <div class="legend" aria-label="Result legend"><span><i class="swatch pass"></i> Strict PASS</span><span><i class="swatch rejected"></i> Not accepted</span><span><i class="swatch infra"></i> Infrastructure / run error</span><span><i class="swatch pending"></i> Running / pending / cancelled</span></div>
+        <div class="legend" aria-label="Result legend"><span><i class="swatch pass"></i> Independently verified PASS</span><span><i class="swatch submitted"></i> Owner-submitted final speedup (unverified)</span><span><i class="swatch rejected"></i> Not accepted</span><span><i class="swatch infra"></i> Infrastructure / run error</span><span><i class="swatch pending"></i> Running / pending / cancelled</span></div>
         <div class="table-wrap" tabindex="0" aria-label="Scrollable result matrix"><table id="board"><caption class="sr-only">Model and harness results by science task</caption></table></div>
         <p class="table-note">A measured speedup is shown even when the independent verifier rejected it; only green selected cells contribute to the score. Clean ChemBERTa reruns replace template-contaminated first attempts; all other repeat attempts remain labeled sensitivity checks. Select a task below to inspect verification. Raw Traces remain on the remote machines and are not published here.</p>
         <p id="repeat-status" class="repeat-status" aria-live="polite"></p>
       </section>
 
+      <section id="collaborator" aria-labelledby="collaborator-title">
+        <div class="section-head"><span class="section-label">§ 03&nbsp; FINAL SUBMISSION</span><h2 id="collaborator-title">Collaborator-reported measurements</h2></div>
+        <div class="unverified-notice"><strong>Final submitted numbers, not independently verified PASS.</strong> The project owner designated these rounded speedups as final on 30 Nov 2026. The corresponding Trace, frozen-run configuration and verifier output are unavailable. We display them separately from the audited single-attempt matrix, which remains unchanged. A speedup alone, especially 1.05× or 1.03×, does not establish exactness or passage of the noise-aware benefit bar.</div>
+        <div class="table-wrap collaborator-wrap" tabindex="0" aria-label="Final collaborator-reported speedups without independent verification"><table id="collaborator-board"><caption class="sr-only">Final collaborator-reported speedups without independent verification</caption></table></div>
+        <p id="collaborator-status" class="table-note" aria-live="polite">Loading final submitted measurements…</p>
+      </section>
+
       <section id="task-view" aria-labelledby="task-title">
-        <div class="section-head"><span class="section-label">§ 03&nbsp; PER TASK</span><h2 id="task-title">Explore one workload</h2></div>
+        <div class="section-head"><span class="section-label">§ 04&nbsp; PER TASK</span><h2 id="task-title">Explore one workload</h2></div>
         <div class="task-controls"><label for="task-select">Science task</label><select id="task-select"></select></div>
         <div id="task-detail" class="panel task-panel" aria-live="polite"></div>
       </section>
 
       <section id="method" aria-labelledby="method-title">
-        <div class="section-head"><span class="section-label">§ 04&nbsp; PROTOCOL</span><h2 id="method-title">What counts</h2></div>
+        <div class="section-head"><span class="section-label">§ 05&nbsp; PROTOCOL</span><h2 id="method-title">What counts</h2></div>
         <div class="method-grid">
           <article><span class="method-num">01</span><h3>Frozen task</h3><p>Reference code, judge, fixtures and instructions are content-checked before and after the agent.</p></article>
           <article><span class="method-num">02</span><h3>Independent verify</h3><p>The final candidate is run by a network-disabled verifier. Exact N0 equivalence and the task’s noise-adjusted benefit bar must both pass.</p></article>
