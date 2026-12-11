@@ -4,6 +4,10 @@ How much can coding agents speed up scientific model training while preserving n
 
 **[Explore the leaderboard](https://micky-li-hd.github.io/RSI-Science-Bench/)** · [Download the results](data/results.json)
 
+## Separate isolated rerun
+
+The page also has an **Isolated rerun** matrix for GPT-6.2 Astra + Codex and Gemini 4 Neon + Antigravity CLI. Its [audit snapshot](data/isolated_results.json) is deliberately separate from the historical 60-cell results below. A cell appears as measured only after the independent verifier and integrity audit complete; a measured rejection is not silently retried into a PASS. Scores are withheld until all 20 cells have complete evidence, then normalized only within this new two-model track. They are not directly comparable to the six-model scores below.
+
 ## Results
 
 **60/60 results passed verification.** The largest speedup was **7.26×** on ProteinMPNN.

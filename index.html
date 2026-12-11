@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="RSI-Science-Bench formal model × harness results across ten science training workloads.">
   <title>Leaderboard · RSI-Science-Bench</title>
-  <link rel="stylesheet" href="styles.css?v=1.0.1">
+  <link rel="stylesheet" href="styles.css?v=1.0.2-isolated">
   <script src="leaderboard.js?v=1.0.1" defer></script>
+  <script src="isolated.js?v=1.0.2-isolated" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -14,6 +15,7 @@
       <a class="brand" href="#top" aria-label="RSI-Science-Bench home"><span class="brand-mark">✳</span><span>RSI-Science <small>BENCH</small></span></a>
       <nav aria-label="Main navigation">
         <a href="#overview">Overview</a>
+        <a href="#isolated">Isolated rerun</a>
         <a href="#matrix">Matrix</a>
         <a href="#task-view">Per task</a>
         <a href="#method">Method</a>
@@ -34,6 +36,14 @@
           <div class="panel-heading"><div><h3>Science Score</h3><p>0–50 points from 60 PASS speedups across ten tasks.</p></div><span class="unit">POINTS / 50</span></div>
           <div id="bars" class="bar-list" role="img" aria-label="Science scores by model and harness"></div>
         </div>
+      </section>
+
+      <section id="isolated" aria-labelledby="isolated-title">
+        <div class="section-head"><span class="section-label">NEW TRACK&nbsp; · &nbsp;STRICT SANDBOX</span><h2 id="isolated-title">Isolated rerun</h2></div>
+        <p class="isolated-intro">A separate, single-attempt experiment: GPT-6.2 Astra + Codex, followed by Gemini 4 Neon + Antigravity CLI. Each task has a clean 36,000-second agent budget, isolated workspace, captured Trace, and independent verifier. This track does not overwrite the historical results below.</p>
+        <p id="isolated-status" class="isolated-status" aria-live="polite">Loading remote audit snapshot…</p>
+        <div class="table-wrap" tabindex="0" aria-label="Scrollable isolated rerun matrix"><table id="isolated-board"><caption class="sr-only">Isolated model and harness results by science task</caption></table></div>
+        <p class="table-note">A completed but rejected optimization remains a measured single attempt, not an infrastructure error. Scores appear only after all 20 cells have complete verifier evidence; they are normalized within this isolated track and cannot be compared directly with the historical scores. The earlier v2 SchNetPack attempt with incomplete mount isolation is retained for audit but excluded here.</p>
       </section>
 
       <section id="matrix" aria-labelledby="matrix-title">
