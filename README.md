@@ -10,7 +10,7 @@ The page also has an **Isolated rerun** matrix for GPT-6.2 Astra + Codex and Gem
 
 ## Results
 
-**60/60 results passed verification.** The largest speedup was **7.26×** on ProteinMPNN.
+The historical snapshot has **60/60 entries labeled PASS**. It includes collaborator-reported values without supplied raw Trace and verifier artifacts, so this is **not** a claim that all 60 entries passed the new isolation audit. The largest reported speedup was **7.26×** on ProteinMPNN.
 
 | Model | Harness | Science Score / 50 |
 | --- | --- | ---: |
@@ -25,4 +25,4 @@ The Science Score gives each workload up to five points. Each passing speedup ea
 
 ## What is public
 
-This repository contains the leaderboard source and the result snapshot, including per-task speedups, PASS verdicts, and model and harness versions. Raw agent traces and verifier logs are kept internally. See the [data notes](data/README.md) for details.
+This repository contains the leaderboard source and the result snapshot, including per-task speedups, historical PASS labels, and model and harness versions. Raw agent traces and verifier logs are not published here; for some collaborator-reported entries, they were not supplied. See the [data notes](data/README.md) for details.

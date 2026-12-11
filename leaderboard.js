@@ -10,7 +10,7 @@ const speed = value => numeric(value) ? `${value.toFixed(2)}×` : '—';
 const score = value => numeric(value) ? value.toFixed(2) : '—';
 function cell(record) {
   const badge = el('span', 'cell pass', speed(record.speedup));
-  badge.title = `PASS · measured ${speed(record.speedup)}`;
+  badge.title = `Historical PASS label · reported ${speed(record.speedup)}; independent artifacts not available for every entry`;
   badge.setAttribute('aria-label', badge.title);
   return badge;
 }
@@ -26,8 +26,8 @@ function renderSummary(data) {
   const best = data.records.reduce((top, record) => record.speedup > top.speedup ? record : top);
   const task = data.tasks.find(item => item.id === best.task);
   const cards = [
-    ['Verified results', `${data.records.length}/${data.models.length * data.tasks.length} PASS`, 'Final model–task results'],
-    ['Peak speedup', speed(best.speedup), task.name]
+    ['Historical labels', `${data.records.length}/${data.models.length * data.tasks.length} PASS`, 'Evidence scope varies by entry'],
+    ['Peak reported speedup', speed(best.speedup), task.name]
   ];
   document.getElementById('summary').replaceChildren(...cards.map(([label, value, detail]) => {
     const card = el('div', 'stat');
@@ -55,7 +55,7 @@ function renderBoard(data, models) {
   const table = document.getElementById('board');
   const head = el('thead');
   const heading = el('tr');
-  heading.append(el('th', '', 'Model · harness'), el('th', '', 'Score / 50'), el('th', '', 'PASS'));
+  heading.append(el('th', '', 'Model · harness'), el('th', '', 'Score / 50'), el('th', '', 'PASS labels'));
   data.tasks.forEach(task => { const th = el('th', '', task.name); th.title = task.domain; heading.append(th); });
   head.append(heading);
   const body = el('tbody');
@@ -83,8 +83,8 @@ function renderTask(data, models, taskId) {
   const target = document.getElementById('task-detail');
   const header = el('div', 'task-head');
   const title = el('div');
-  title.append(el('h3', '', task.name), el('p', '', task.domain + ' · final independent verifier'));
-  header.append(title, el('span', 'unit', 'MEASURED SPEEDUP'));
+  title.append(el('h3', '', task.name), el('p', '', task.domain + ' · historical reported result'));
+  header.append(title, el('span', 'unit', 'REPORTED SPEEDUP'));
   const list = el('div', 'task-list');
   const max = Math.max(1, ...models.flatMap(model => model.records.filter(record => record.task === taskId && record.status === 'pass').map(record => record.speedup)));
   models.forEach(model => {
@@ -92,7 +92,7 @@ function renderTask(data, models, taskId) {
     const row = el('div', 'task-item');
     const name = el('div', 'task-item-name', model.name);
     name.append(el('div', 'task-item-harness', model.harness));
-    name.append(el('div', 'task-item-verification', 'Independent verifier PASS'));
+    name.append(el('div', 'task-item-verification', 'Historical PASS label; evidence scope varies'));
     const meter = el('div', 'task-item-meter');
     const fill = el('span');
     fill.style.width = record.status === 'pass' ? `${Math.min(100, record.speedup / max * 100)}%` : '0%';

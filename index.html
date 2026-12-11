@@ -24,7 +24,7 @@
     </header>
 
     <main id="top">
-      <div class="eyebrow">FINAL RESULTS · NVIDIA H20</div>
+      <div class="eyebrow">HISTORICAL REPORTED RESULTS · NVIDIA H20</div>
       <h1>RSI-Science-Bench</h1>
       <p class="intro">Six model–harness pairs optimize ten frozen scientific training workloads under a 36,000-second agent budget.</p>
       <p class="hero-meta"><a href="https://github.com/micky-li-hd/RSI-Science-Bench">View the GitHub repository ↗</a></p>
@@ -33,7 +33,7 @@
         <div class="section-head"><span class="section-label">§ 01&nbsp; OVERVIEW</span><h2 id="overview-title">At a glance</h2></div>
         <div id="summary" class="summary-grid" aria-live="polite"></div>
         <div class="panel chart-panel">
-          <div class="panel-heading"><div><h3>Science Score</h3><p>0–50 points from 60 PASS speedups across ten tasks.</p></div><span class="unit">POINTS / 50</span></div>
+          <div class="panel-heading"><div><h3>Historical Science Score</h3><p>0–50 points from the published 60-cell result snapshot; these scores are not from the new isolated rerun.</p></div><span class="unit">POINTS / 50</span></div>
           <div id="bars" class="bar-list" role="img" aria-label="Science scores by model and harness"></div>
         </div>
       </section>
@@ -47,8 +47,9 @@
       </section>
 
       <section id="matrix" aria-labelledby="matrix-title">
-        <div class="section-head"><span class="section-label">§ 02&nbsp; MODEL × TASK</span><h2 id="matrix-title">Formal result matrix</h2></div>
-        <div class="legend" aria-label="Result legend"><span><i class="swatch pass"></i> PASS</span></div>
+        <div class="section-head"><span class="section-label">§ 02&nbsp; MODEL × TASK</span><h2 id="matrix-title">Historical result matrix</h2></div>
+        <p class="table-note">These 60 green cells reproduce the prior published result labels, including collaborator-reported values for which raw Trace and verifier artifacts were not supplied. They do not establish 60 independently audited isolated runs. The audit-gated rerun is the separate table above.</p>
+        <div class="legend" aria-label="Result legend"><span><i class="swatch pass"></i> Historical PASS label</span></div>
         <div class="table-wrap" tabindex="0" aria-label="Scrollable result matrix"><table id="board"><caption class="sr-only">Model and harness results by science task</caption></table></div>
       </section>
 
@@ -62,9 +63,9 @@
         <div class="section-head"><span class="section-label">§ 04&nbsp; PROTOCOL</span><h2 id="method-title">What counts</h2></div>
         <div class="method-grid">
           <article><span class="method-num">01</span><h3>Frozen task</h3><p>Reference code, judge, fixtures and instructions are content-checked before and after the agent.</p></article>
-          <article><span class="method-num">02</span><h3>Independent verify</h3><p>The final candidate is run by a network-disabled verifier. Exact N0 equivalence and the task’s noise-adjusted benefit bar must both pass.</p></article>
+          <article><span class="method-num">02</span><h3>Independent verify</h3><p>For the isolated rerun, the final candidate is run by a network-disabled verifier. Exact N0 equivalence and the task’s noise-adjusted benefit bar must both pass.</p></article>
         </div>
-        <p class="method-note"><strong>Science Score / 50</strong> uses per-task logarithmic normalization. A PASS with speedup S earns ln(S) / ln(best PASS speedup on that task). We sum the ten task values and multiply by 5. See the <a href="https://github.com/micky-li-hd/RSI-Science-Bench#what-is-public">repository README</a> for the scope of the public data.</p>
+        <p class="method-note"><strong>Science Score / 50</strong> uses per-task logarithmic normalization. A qualifying speedup S earns ln(S) / ln(best qualifying speedup on that task); ten task values are multiplied by 5. Historical reported labels and the audit-gated isolated rerun are scored separately. See the <a href="https://github.com/micky-li-hd/RSI-Science-Bench#what-is-public">repository README</a> for the evidence scope.</p>
       </section>
     </main>
 
