@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "track": "isolated_v3_single_attempt",
+  "audited_at": "2026-12-11T16:32:23Z",
+  "agent_ceiling_seconds": 36000,
+  "hardware": "NVIDIA H20",
+  "score_note": "Separate 0–50 normalization across the two isolated rows only; not comparable to the historical leaderboard.",
+  "scores": null,
+  "models": [
+    {
+      "id": "gpt-6.2-astra",
+      "name": "GPT-6.2 Astra",
+      "harness": "Codex 0.171.0",
+      "agent": "codex",
+      "row": "gpt-6.2-astra-isolated-v3-20261211"
+    },
+    {
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "harness": "Antigravity CLI 1.5.17",
+      "agent": "agy",
+      "row": "gemini-4-neon-isolated-v3-20261211"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "proteinmpnn",
+      "name": "ProteinMPNN",
+      "domain": "Protein design"
+    },
+    {
+      "id": "esm2",
+      "name": "ESM-2",
+      "domain": "Protein language"
+    },
+    {
+      "id": "protenix",
+      "name": "Protenix",
+      "domain": "Protein structure"
+    },
+    {
+      "id": "chemberta",
+      "name": "ChemBERTa",
+      "domain": "Molecular language"
+    },
+    {
+      "id": "pyg_qm9",
+      "name": "PyG GINE / QM9",
+      "domain": "Molecular property"
+    },
+    {
+      "id": "torchmd_qm9",
+      "name": "TorchMD-Net / QM9",
+      "domain": "Molecular dynamics"
+    },
+    {
+      "id": "schnetpack_qm9",
+      "name": "SchNetPack / QM9",
+      "domain": "Atomistic modelling"
+    },
+    {
+      "id": "hyenadna",
+      "name": "HyenaDNA",
+      "domain": "Genomics"
+    },
+    {
+      "id": "nucleotide_transformer",
+      "name": "Nucleotide Transformer",
+      "domain": "Genomics"
+    },
+    {
+      "id": "fno",
+      "name": "NeuralOperator FNO",
+      "domain": "Physics / PDE"
+    }
+  ],
+  "records": [
+    {
+      "project": "proteinmpnn",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "proteinmpnn"
+    },
+    {
+      "project": "esm2",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "esm2"
+    },
+    {
+      "project": "protenix",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "protenix"
+    },
+    {
+      "project": "chemberta",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "chemberta"
+    },
+    {
+      "project": "pyg_qm9",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "pyg_qm9"
+    },
+    {
+      "project": "torchmd_qm9",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "torchmd_qm9"
+    },
+    {
+      "project": "schnetpack_qm9",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "running",
+      "trace_bytes": 160156,
+      "model": "gpt-6.2-astra",
+      "task": "schnetpack_qm9"
+    },
+    {
+      "project": "hyenadna",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "hyenadna"
+    },
+    {
+      "project": "nucleotide_transformer",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "nucleotide_transformer"
+    },
+    {
+      "project": "fno",
+      "row": "gpt-6.2-astra-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gpt-6.2-astra",
+      "task": "fno"
+    },
+    {
+      "project": "proteinmpnn",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "proteinmpnn"
+    },
+    {
+      "project": "esm2",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "esm2"
+    },
+    {
+      "project": "protenix",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "protenix"
+    },
+    {
+      "project": "chemberta",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "chemberta"
+    },
+    {
+      "project": "pyg_qm9",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "pyg_qm9"
+    },
+    {
+      "project": "torchmd_qm9",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "torchmd_qm9"
+    },
+    {
+      "project": "schnetpack_qm9",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "schnetpack_qm9"
+    },
+    {
+      "project": "hyenadna",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "hyenadna"
+    },
+    {
+      "project": "nucleotide_transformer",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "nucleotide_transformer"
+    },
+    {
+      "project": "fno",
+      "row": "gemini-4-neon-isolated-v3-20261211",
+      "state": "not_started",
+      "model": "gemini-4-neon",
+      "task": "fno"
+    }
+  ]
+}
