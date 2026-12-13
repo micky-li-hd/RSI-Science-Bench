@@ -31,8 +31,11 @@
     const running = data.records.filter(record => record.state === 'running').length;
     const invalid = data.records.filter(record =>
       ['invalid', 'orphaned', 'workspace_missing'].includes(record.state)).length;
+    const geminiUnavailable = data.gemini_provider_status === 'upstream_unavailable';
+    const unavailable = geminiUnavailable ? data.records.filter(record =>
+      record.model === 'gemini-4-neon' && record.state === 'not_started').length : 0;
     document.getElementById('isolated-status').textContent =
-      `Remote audit ${dateLabel(data.audited_at)} · ${measured}/20 independently measured · ${running} running · ${invalid} infrastructure/integrity invalid · ${20 - measured - running - invalid} pending`;
+      `Remote audit ${dateLabel(data.audited_at)} · ${measured}/20 independently measured · ${running} running · ${invalid} infrastructure/integrity invalid · ${unavailable} upstream unavailable · ${20 - measured - running - invalid - unavailable} pending`;
 
     const table = document.getElementById('isolated-board');
     const head = make('thead');
@@ -58,6 +61,7 @@
         const td = make('td');
         let className = 'pending';
         let label = 'Pending';
+        if (geminiUnavailable && model.id === 'gemini-4-neon' && record.state === 'not_started') label = 'Upstream unavailable';
         if (record.state === 'running') { className = 'running'; label = 'Running'; }
         else if (record.state === 'measured' && record.accepted === true) { className = 'pass'; label = speed(record.speedup); }
         else if (record.state === 'measured' && record.exact === false) {
@@ -70,7 +74,9 @@
         const badge = make('span', `cell ${className}`, label);
         badge.title = record.state === 'measured'
           ? `Independent verifier: ${record.verifier_status}; accepted=${record.accepted}; exact=${record.exact}`
-          : `Audit state: ${record.state}`;
+          : (geminiUnavailable && model.id === 'gemini-4-neon' && record.state === 'not_started'
+            ? 'Gemini relay returned repeated HTTP 503; no formal trial or verifier result'
+            : `Audit state: ${record.state}`);
         td.append(badge);
         row.append(td);
       });
