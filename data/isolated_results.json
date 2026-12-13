@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "track": "isolated_v3_single_attempt",
-  "audited_at": "2026-12-13T13:57:05Z",
+  "audited_at": "2026-12-13T15:13:52Z",
   "agent_ceiling_seconds": 36000,
   "hardware": "NVIDIA H20",
   "gemini_provider_status": "upstream_unavailable",
