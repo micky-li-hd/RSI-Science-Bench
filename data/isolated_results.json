@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "track": "isolated_v3_single_attempt",
-  "audited_at": "2026-12-15T07:24:23Z",
+  "audited_at": "2026-12-15T16:54:08Z",
   "agent_ceiling_seconds": 36000,
   "hardware": "NVIDIA H20",
-  "gemini_provider_status": "available_or_unknown",
+  "gemini_provider_status": "upstream_unavailable",
   "score_note": "Separate 0–50 normalization across the two isolated rows only; not comparable to the historical leaderboard.",
   "scores": null,
   "models": [
@@ -327,9 +327,27 @@
       "task": "fno"
     },
     {
+      "accepted": false,
+      "benefit_bar": 1.05,
+      "exact": false,
+      "invariants": {
+        "agent_ceiling": true,
+        "agent_exit": false,
+        "frozen_after_agent": true,
+        "frozen_after_verifier": true,
+        "model_harness": true,
+        "protocol": true,
+        "sandbox_preflight": true,
+        "trace_present": true,
+        "verdict_parsed": true,
+        "verifier_exited": true,
+        "verifier_result": true
+      },
       "project": "proteinmpnn",
       "row": "gemini-4-neon-isolated-v3-20261211",
-      "state": "not_started",
+      "speedup": 7.559683801768464,
+      "state": "invalid",
+      "verifier_status": "INCORRECT",
       "model": "gemini-4-neon",
       "task": "proteinmpnn"
     },
