@@ -90,13 +90,13 @@ The historical six pairs and their order are:
 `scripts/a100_models.json` is the machine-readable row definition. A relay
 supporting Gemini 4 Neon does **not** thereby support Hydrogen.
 
-The public handoff is a checksumed source archive. After downloading the two
-files linked in the GitHub README, install it without modifying the public
-website checkout:
+The public repository includes the same source in `scripts/` and as a
+checksumed archive. Clone the repository at the expected path, or download
+the two archive files linked in the GitHub README and install them there:
 
 ```bash
-sha256sum -c a100-rerun-kit.sha256
 mkdir -p /opt/rsi-tools/RSI-Science-Bench
+sha256sum -c a100-rerun-kit.sha256
 tar -xzf a100-rerun-kit.tar.gz -C /opt/rsi-tools/RSI-Science-Bench
 /opt/conda/envs/torch-base/bin/python -m pip install 'requests==2.34.2'
 ```
@@ -187,7 +187,7 @@ infrastructure result, not a model FAIL. The runner records its own isolated
 preflight, complete Trace, frozen-file hashes, hardware, and independent
 network-disabled verifier. Agent-visible `/data` contains only that trial's
 workspace and run directory; old solutions and host credentials are masked.
-The verifier's `status=PASS` counts only when the supervisor and isolation
+The verifier verdict counts as PASS only when the supervisor and isolation
 audit also pass. A fast number by itself is never sufficient.
 
 ## Submission and publication rules

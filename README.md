@@ -19,10 +19,12 @@ not three independent agent attempts. Preserve failures and complete evidence.
 
 1. Read [RUN_A100.md](RUN_A100.md) for the machine gate, six model/harness
    routes, bundle requirements, isolation checks, calibration and commands.
-2. Download [a100-rerun-kit.tar.gz](a100-rerun-kit.tar.gz), verify it against
-   [a100-rerun-kit.sha256](a100-rerun-kit.sha256), and extract it under
-   `/opt/rsi-tools/RSI-Science-Bench`. The kit contains runner and contract
-   code, but no credentials, checkpoints, task fixtures or Traces.
+2. Clone this repo under `/opt/rsi-tools/RSI-Science-Bench`; the runnable
+   source is in [scripts/](scripts/). Alternatively, download
+   [a100-rerun-kit.tar.gz](a100-rerun-kit.tar.gz), verify it against
+   [a100-rerun-kit.sha256](a100-rerun-kit.sha256), and extract it at that path.
+   Both contain runner and contract code, but no credentials, checkpoints,
+   task fixtures or Traces.
 3. Obtain the reviewed `rsi-science-frozen-v1` bundle **privately** from the
    organizer and verify its manifests. Cloning GitHub alone is **not enough**.
 4. Use a host-loopback relay supporting the **exact underlying model revisions**
@@ -71,6 +73,7 @@ ranking or the future A100 track.
 | `index.html`, `leaderboard.js`, `isolated.js`, `styles.css` | GitHub Pages leaderboard |
 | `data/` | Published, credential-free snapshots |
 | `RUN_A100.md` | Complete A100 operator handoff |
+| `scripts/` | Inspectable runner, isolation and matrix source |
 | `a100-rerun-kit.tar.gz` | Versioned runner, isolation scripts and matrix |
 | `a100-rerun-kit.sha256` | Kit checksum |
 

@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+*.token
+*.pem
+*.key
+/private/
+/runs/
+/workspaces/
+/traces/
+/rsi-science-frozen-v1/
+/assets/
+/checkpoints/
