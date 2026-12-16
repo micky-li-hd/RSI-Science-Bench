@@ -1,7 +1,25 @@
 # A100 rerun scripts
 
-This source matches the checksumed `a100-rerun-kit.tar.gz` in the repo root. Read [RUN_A100.md](../RUN_A100.md) before launching. The frozen fixtures and relay credentials are private and are not in this repository.
+The external-user Harbor path is documented in
+[`HARBOR_FIRST_USER.md`](../HARBOR_FIRST_USER.md). It uses
+`build_harbor_task.py` to make a **private** Harbor task from the verified
+bundle and `harbor_verifier.py` in a separate, no-network verifier image.
+The older `run_a100_trial.py`/`formal_trial.py` path is a direct-host
+provenance runner, not a Harbor trajectory producer. Do not mix the tracks.
 
-`a100_tasks.json` fixes the ten verifier commands; `a100_models.json` fixes the six Model × Harness rows. `prepare_official_row.py` and `bootstrap_clean_git.py` create clean workspaces. `calibrate_a100.py` runs unchanged controls. `run_a100_trial.py`, `formal_trial.py`, `mount_isolate.py`, `sandbox_probe.py` and `aihub_proxy.py` run the isolated trial and independent verifier. The exporter and verifier prepare the private frozen bundle.
+The historical direct-host source here matches the checksumed
+`a100-rerun-kit.tar.gz` in the repo root. Start the new external-user track
+with Harbor, not that archive. Do not launch a model before verifying the
+private frozen bundle and unchanged controls per task.
 
-Despite its historical filename, `aihub_proxy.py` uses `--relay` for the friend-provided loopback relay; the A100 path does not use the old AIHub key. Never commit raw traces, assets or tokens.
+`a100_tasks.json` freezes the ten verifier commands. `a100_models.json`
+freezes the six Model × Harness rows. `prepare_official_row.py` and
+`bootstrap_clean_git.py` make clean workspaces; `run_a100_trial.py` launches
+one isolated agent attempt; `formal_trial.py`, `mount_isolate.py`,
+`sandbox_probe.py` and `aihub_proxy.py` implement supervision, masking,
+preflight and the relay proxy. `calibrate_a100.py` performs the two unchanged
+controls. The bundle exporter and verifier are for private artifact transfer.
+
+Despite its historical filename, `aihub_proxy.py` uses `--relay` to forward
+to the friend-provided loopback relay; the A100 instructions do **not** use
+the old AIHub key. Never commit relay tokens, raw Traces or frozen assets.
