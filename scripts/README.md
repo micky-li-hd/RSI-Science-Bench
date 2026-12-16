@@ -4,6 +4,10 @@ The external-user Harbor path is documented in
 [`HARBOR_FIRST_USER.md`](../HARBOR_FIRST_USER.md). It uses
 `build_harbor_task.py` to make a **private** Harbor task from the verified
 bundle and `harbor_verifier.py` in a separate, no-network verifier image.
+The user-requested A100-DDP-v2 track requires both GPUs for training on all
+ten tasks. The historical final commands do not satisfy this contract, so
+`build_harbor_task.py` currently rejects all tasks rather than producing
+misleading two-GPU scores. See [`A100_DDP_V2.md`](../A100_DDP_V2.md).
 The older `run_a100_trial.py`/`formal_trial.py` path is a direct-host
 provenance runner, not a Harbor trajectory producer. Do not mix the tracks.
 

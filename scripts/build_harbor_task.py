@@ -20,6 +20,11 @@ from prepare_official_row import ARTIFACTS
 
 ROOT = Path(__file__).resolve().parent
 TASKS = json.loads((ROOT / "a100_tasks.json").read_text())
+# A two-card reservation is not a two-rank training workload. The frozen
+# commands in a100_tasks.json are nine one-GPU tasks and one eight-GPU task.
+# Add a task here only after its two-rank workload, reference and independent
+# verifier have been implemented and calibrated on two A100s.
+READY_TWO_GPU_TASKS: frozenset[str] = frozenset()
 
 
 def copy_item(source: Path, destination: Path) -> None:
@@ -49,9 +54,12 @@ def main() -> None:
     if not re.fullmatch(r"[A-Za-z0-9.-]+", args.api_host) or args.api_host in {"localhost", "127.0.0.1"}:
         parser.error("--api-host must be a reachable relay DNS name, not loopback or a URL")
     if args.gpus != 2:
-        parser.error("this first-user A100 track reserves exactly two GPUs per task")
-    if args.task == "protenix":
-        parser.error("frozen Protenix is 8-GPU DDP; two GPUs require a new benchmark version")
+        parser.error("the A100-DDP-v2 track requires exactly two GPUs per task")
+    if args.task not in READY_TWO_GPU_TASKS:
+        parser.error(
+            f"{args.task} has no calibrated two-rank A100-DDP-v2 workload and verifier yet; "
+            "the historical command must not be labeled a two-GPU result"
+        )
     bundle = args.bundle.resolve(strict=True)
     destination = args.output.resolve()
     source_checkout = ROOT.parent
