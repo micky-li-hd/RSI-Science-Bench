@@ -8,6 +8,9 @@ The user-requested A100-DDP-v2 track requires both GPUs for training on all
 ten tasks. The historical final commands do not satisfy this contract, so
 `build_harbor_task.py` currently rejects all tasks rather than producing
 misleading two-GPU scores. See [`A100_DDP_V2.md`](../A100_DDP_V2.md).
+`harbor_verifier.py` checks the frozen judge's two-rank R-C-R evidence before
+rewarding; run `python3 -m unittest -v scripts/test_harbor_verifier.py` from
+the repo root. This is a structural test, not a Harbor isolation test.
 The older `run_a100_trial.py`/`formal_trial.py` path is a direct-host
 provenance runner, not a Harbor trajectory producer. Do not mix the tracks.
 

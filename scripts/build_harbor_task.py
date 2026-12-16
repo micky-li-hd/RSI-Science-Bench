@@ -101,7 +101,12 @@ def main() -> None:
     )
     shutil.copy2(ROOT / "harbor_verifier.py", destination / "tests" / "run_verifier.py")
     (destination / "tests" / "task-contract.json").write_text(
-        json.dumps({"task": args.task, "final_command": TASKS[args.task]["final_command"]}, indent=2) + "\n"
+        json.dumps({
+            "task": args.task,
+            "track": "a100-ddp-v2",
+            "required_world_size": 2,
+            "final_command": TASKS[args.task]["final_command"],
+        }, indent=2) + "\n"
     )
     with (destination / "tests" / "Dockerfile").open("a") as stream:
         stream.write("COPY task-contract.json /tests/task-contract.json\n")

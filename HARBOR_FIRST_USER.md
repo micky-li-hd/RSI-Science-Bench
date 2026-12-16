@@ -16,6 +16,8 @@ every failing prerequisite before the track is called reproducible.
   fails closed until a task-specific two-rank implementation and independent
   verifier have been calibrated. The commands below are an acceptance
   checklist for a future release, **not a currently runnable recipe**.
+- The copy-paste [first-user agent prompt](FRIEND_HANDOFF_PROMPT.md) separates
+  cluster preflight from the still-required two-rank implementation work.
 - Keep the same A100 pair for baseline calibration and all model rows on a
   task. Never mix the H20, historical direct-host A100, and A100-DDP-v2 scores.
 - Start with `--n-concurrent 1`, `--max-retries 0`, and one fresh agent attempt
@@ -82,8 +84,11 @@ Its agent image sees a fresh candidate and the original task instruction; its
 separate verifier image contains an independently copied frozen reference and
 judge. Harbor transfers only declared candidate/report artifacts to the
 verifier. The verifier writes `/logs/verifier/final.json`, judge stdout/stderr,
-and numeric `/logs/verifier/reward.txt` (1 only for `exact=true` and
-`accepted=true`). A zero reward, missing trajectory or missing final JSON must
+and numeric `/logs/verifier/reward.txt` (1 only for `exact=true`,
+`accepted=true` and complete two-rank evidence). It also writes
+`/logs/verifier/evidence-check.json`; all R-C-R arms must report two A100
+ranks, matching final rank states, the same global batch and update count.
+A zero reward, missing trajectory or missing final JSON must
 not be advertised as PASS.
 
 After the environment and endpoint checks, one Codex pilot trial can be run

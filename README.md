@@ -7,6 +7,7 @@ scientific ML. The historical H20 matrix has six fixed Model × Harness pairs.
 
 [Leaderboard](https://micky-li-hd.github.io/RSI-Science-Bench/) ·
 [Harbor first-user guide](HARBOR_FIRST_USER.md) ·
+[First-user handoff prompt](FRIEND_HANDOFF_PROMPT.md) ·
 [Historical direct-host A100 handoff](RUN_A100.md) ·
 [Historical snapshot](data/results.json)
 
@@ -24,6 +25,8 @@ per cell**; reference–candidate–reference timing is within that attempt.
 GPU for nine tasks and eight GPUs for Protenix. The task builder intentionally
 rejects all ten until two-rank workloads and independent verifiers have been
 implemented and calibrated on A100. Do not launch or report them as v2 scores.
+The verifier now additionally requires per-arm rank/GPU/global-batch evidence;
+its structural negative tests are in `scripts/test_harbor_verifier.py`.
 
 1. Read the [A100-DDP-v2 specification](A100_DDP_V2.md) and
    [first-user protocol](HARBOR_FIRST_USER.md). The build/run commands there
