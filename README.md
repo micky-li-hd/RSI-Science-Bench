@@ -12,18 +12,21 @@ scientific ML. The historical H20 matrix has six fixed Model × Harness pairs.
 
 ## External-user A100 rerun: start here
 
-The requested public protocol is now **Harbor-first**: Harbor runs the agent
-and records its ATIF trajectory; a separate, network-disabled verifier checks
-the frozen scientific task. The new A100 track does not overwrite H20 results.
-Reserve two A100s per trial for the nine ordinary workloads. Their current
-training contracts normally use one of those cards. Frozen Protenix is an
-eight-GPU DDP exception: running it on two cards would create a new workload,
-not an exact rerun. Run **one 36,000-second agent attempt per cell**;
-reference–candidate–reference timing is within that attempt.
+The requested public protocol is **Harbor-first**: Harbor runs the agent and
+records its ATIF trajectory; a separate, network-disabled verifier checks the
+frozen scientific task. The new **A100-DDP-v2** benchmark requires **both A100s
+to train on every one of the ten tasks**. It is a new workload version, not a
+hardware-only rerun of the H20 matrix. Run **one 36,000-second agent attempt
+per cell**; reference–candidate–reference timing is within that attempt.
 
-1. Follow [HARBOR_FIRST_USER.md](HARBOR_FIRST_USER.md): verify the private
-   frozen bundle, pin an A100 scientific image, generate one private Harbor
-   task, run isolation/calibration checks, then one pilot agent trial.
+**Implementation status:** the published historical commands still use one
+GPU for nine tasks and eight GPUs for Protenix. The task builder intentionally
+rejects all ten until two-rank workloads and independent verifiers have been
+implemented and calibrated on A100. Do not launch or report them as v2 scores.
+
+1. Read the [A100-DDP-v2 specification](A100_DDP_V2.md) and
+   [first-user protocol](HARBOR_FIRST_USER.md). The build/run commands there
+   are a future acceptance procedure, **not yet an executable v2 release**.
 2. The task builder and verifier are inspectable in [scripts/](scripts/).
    The older [RUN_A100.md](RUN_A100.md) and
    [a100-rerun-kit.tar.gz](a100-rerun-kit.tar.gz) describe a **different
@@ -33,10 +36,11 @@ reference–candidate–reference timing is within that attempt.
    Do not use the old AIHub key. Keep credentials out of this public repo and
    review ATIF traces before sharing them.
 
-This is a **first-user release candidate, not a claim of 60/60 reproducibility**.
+This is a **design and work-in-progress implementation, not a runnable v2
+release or a claim of 60/60 reproducibility**.
 The frozen data, pinned A100 image and external endpoint are not published
-here. DSH/Antigravity need custom Harbor agents; two-card Protenix needs a new
-version. An unavailable cell stays pending. A valid slow or incorrect attempt
+here. DSH/Antigravity need custom Harbor agents. An unavailable cell stays
+pending. A valid slow or incorrect attempt
 is a real result, not a reason to cherry-pick a different attempt.
 
 ## Historical results and provenance

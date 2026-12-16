@@ -6,17 +6,18 @@ trajectory. A frozen, separate verifier owns the final R–C–R correctness and
 speedup verdict. The first external user must validate the commands and report
 every failing prerequisite before the track is called reproducible.
 
-## Resource contract
+## Resource contract and readiness
 
-- Reserve **two A100s for each trial**. The nine current single-GPU workloads
-  normally use one of the reserved cards; the second is capacity headroom,
-  **not** a change to training batch/world size. Keep the same card pair for
-  baseline calibration and all model rows on a task.
-- Frozen Protenix uses eight-GPU DDP for 128 updates. The two-GPU task builder
-  intentionally refuses it. Either provide one eight-A100 node for that
-  unchanged task, or define and calibrate a named two-GPU **v2** workload and
-  report it separately. Do not quietly call a two-GPU Protenix run a faithful
-  rerun of the H20 task.
+- The intended **A100-DDP-v2** workload runs two training ranks, one on each
+  A100, for **all ten tasks**. The second card is not idle capacity. See
+  [A100_DDP_V2.md](A100_DDP_V2.md) for the training and verification contract.
+- None of the ten v2 workloads is released yet. The published historical
+  commands use one GPU on nine tasks and eight GPUs on Protenix. The builder
+  fails closed until a task-specific two-rank implementation and independent
+  verifier have been calibrated. The commands below are an acceptance
+  checklist for a future release, **not a currently runnable recipe**.
+- Keep the same A100 pair for baseline calibration and all model rows on a
+  task. Never mix the H20, historical direct-host A100, and A100-DDP-v2 scores.
 - Start with `--n-concurrent 1`, `--max-retries 0`, and one fresh agent attempt
   per cell. Keep failed trials and ATIF trajectories. A verifier's three timing
   arms are not three independent agent attempts.
@@ -43,7 +44,7 @@ GitHub. Harbor's `--base-url`/`--api-key-name` options should point at the
 operator's endpoint and secret environment variable; confirm their behavior
 with the pinned Harbor release before formal runs.
 
-## First task, end to end
+## First task, end to end (after v2 release)
 
 On the external A100 host, install Docker with NVIDIA GPU support and pin one
 Harbor release. Check `harbor --version`, `docker info`, and that a container
@@ -107,8 +108,8 @@ private; publish only after a credential/path review.
 
 ## Expanding the matrix
 
-Build a fresh private task from the same verified bundle for each of the nine
-single-GPU workloads, then run each Model × Harness cell once from a fresh
+Build a fresh private v2 task from the same verified bundle for each of the ten
+two-rank workloads, then run each Model × Harness cell once from a fresh
 task/container and fixed image. Codex and Claude Code are built-in Harbor
 agents; their **exact historical CLI versions and provider revisions still
 need to be pinned and confirmed**. DSH and Antigravity are not listed among
@@ -127,8 +128,10 @@ Harness substitution may silently fill a row.
 | Gemini 4 Hydrogen | Antigravity CLI 1.5.17 | Custom Harbor adapter required; Neon is not Hydrogen |
 | Kimi k3.1-pro | Claude Code 2.1.330 | Built-in agent; exact model endpoint required |
 
-The current task builder deliberately does **not** claim a complete 60-cell
-open-source reproduction. The first-user acceptance gate is: (1) frozen
+The current task builder rejects all ten v2 tasks; it does **not** claim a
+complete 60-cell open-source reproduction. The first-user acceptance gate is:
+(0) both A100s show sustained training activity on the reference and
+candidate, with two rank outputs and the expected global batch; (1) frozen
 bundle verified; (2) CUDA image and GPU reservation validated; (3) agent
 cannot see verifier/host secrets or other trials; (4) Harbor produces a valid
 ATIF trajectory; (5) unchanged control is correctly rejected by the verifier;
