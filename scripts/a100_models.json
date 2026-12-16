@@ -1,0 +1,8 @@
+{
+  "gpt-6.2-astra": {"model": "gpt-6.2-astra", "harness": "codex", "harness_version": "0.171.0", "reasoning": "max", "route": "/v1/responses"},
+  "claude-opus-5-5": {"model": "claude-opus-5-5", "harness": "claude", "harness_version": "2.1.330", "reasoning": "max", "route": "/standard/v1/messages"},
+  "minimax-m3.1-flash": {"model": "minimax-m3.1-flash", "harness": "codex", "harness_version": "0.171.0", "reasoning": "max", "route": "/v1/responses"},
+  "deepseek-flash-1017": {"model": "deepseek-flash", "required_revision": "DeepSeek V4.1 Flash-1017", "harness": "dsh", "harness_version": "0.2.2-rc.5", "reasoning": "max", "route": "/standard/v1/messages"},
+  "gemini-4-hydrogen": {"model": "gemini-4-hydrogen", "harness": "agy", "harness_version": "1.5.17", "reasoning": "xhigh", "route": "/v1beta/models/<model>:generateContent"},
+  "kimi-k3.1-pro": {"model": "kimi-k3.1-pro", "harness": "claude", "harness_version": "2.1.330", "reasoning": "max", "route": "/standard/v1/messages"}
+}

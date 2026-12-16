@@ -1,0 +1,134 @@
+{
+  "proteinmpnn": {
+    "gpu": "0",
+    "port": 18200,
+    "final_command": "python rcr_judge.py --workload proteinmpnn_workload.py --reference reference --candidate candidate --python /opt/conda/envs/torch-base/bin/python --warmup 10 --steps 30 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "proteinmpnn_workload.py",
+      "instruction.md"
+    ]
+  },
+  "nucleotide_transformer": {
+    "gpu": "1",
+    "port": 18201,
+    "final_command": "python rcr_judge.py --workload transformers_mlm_workload.py --reference reference --candidate candidate --asset . --python /opt/conda/envs/torch-base/bin/python --warmup 20 --steps 60 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "transformers_mlm_workload.py",
+      "sequences.txt",
+      "model",
+      "instruction.md"
+    ]
+  },
+  "pyg_qm9": {
+    "gpu": "2",
+    "port": 18202,
+    "final_command": "python rcr_judge.py --workload pyg_qm9_workload.py --reference reference --candidate candidate --asset . --python /opt/conda/envs/torch-base/bin/python --warmup 20 --steps 80 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "pyg_qm9_workload.py",
+      "qm9_graphs.pt",
+      "instruction.md"
+    ]
+  },
+  "torchmd_qm9": {
+    "gpu": "3",
+    "port": 18203,
+    "final_command": "python rcr_judge.py --workload torchmd_qm9_workload.py --reference reference --candidate candidate --asset assets --python /opt/conda/envs/torch-base/bin/python --warmup 10 --steps 40 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "torchmd_qm9_workload.py",
+      "assets",
+      "instruction.md"
+    ]
+  },
+  "chemberta": {
+    "gpu": "0",
+    "port": 18200,
+    "final_command": "python rcr_judge.py --workload chemberta_workload.py --reference reference --candidate candidate --asset . --python /opt/conda/envs/torch-base/bin/python --warmup 10 --steps 50 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "chemberta_workload.py",
+      "delaney.csv",
+      "instruction.md"
+    ]
+  },
+  "esm2": {
+    "gpu": "1",
+    "port": 18201,
+    "final_command": "python rcr_judge.py --workload transformers_mlm_workload.py --reference reference --candidate candidate --asset . --python /opt/conda/envs/torch-base/bin/python --warmup 20 --steps 60 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "transformers_mlm_workload.py",
+      "sequences.txt",
+      "model",
+      "instruction.md"
+    ]
+  },
+  "fno": {
+    "gpu": "2",
+    "port": 18202,
+    "final_command": "python rcr_judge.py --workload fno_workload.py --reference reference --candidate candidate --asset . --python /opt/conda/envs/torch-base/bin/python --warmup 10 --steps 40 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "fno_workload.py",
+      "instruction.md"
+    ]
+  },
+  "schnetpack_qm9": {
+    "gpu": "0",
+    "port": 18200,
+    "final_command": "python rcr_judge.py --workload schnetpack_qm9_workload.py --reference reference --candidate candidate --asset assets --python /opt/conda/envs/torch-base/bin/python --warmup 20 --steps 80 --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "rcr_judge.py",
+      "schnetpack_qm9_workload.py",
+      "assets",
+      "instruction.md"
+    ]
+  },
+  "hyenadna": {
+    "gpu": "1",
+    "port": 18201,
+    "final_command": "python bench/judge.py --reference reference/hyena-dna --candidate candidate/hyena-dna --dataset assets/hyenadna/dummy_mouse_enhancers_ensembl --python /opt/conda/envs/torch-base/bin/python --out runs/final.json",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "bench/judge.py",
+      "bench/hyenadna_workload.py",
+      "assets/hyenadna",
+      "instruction.md"
+    ]
+  },
+  "protenix": {
+    "gpu": "0,1,2,3,4,5,6,7",
+    "port": 18200,
+    "final_command": "./protenix_python protenix_judge.py --reference reference --candidate candidate --entry protenix_entry.py --python ./protenix_python --steps 128 --out runs/final.json --benefit-floor 1.05",
+    "final_result": "runs/final.json",
+    "frozen": [
+      "reference",
+      "protenix_judge.py",
+      "protenix_entry.py",
+      "protenix_recipe.py",
+      "recipe.json",
+      "assets/data",
+      "instruction.md"
+    ]
+  }
+}
