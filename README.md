@@ -15,8 +15,9 @@ scientific ML. The historical H20 matrix has six fixed Model × Harness pairs.
 The requested public protocol is **Harbor-first**: Harbor runs the agent and
 records its ATIF trajectory; a separate, network-disabled verifier checks the
 frozen scientific task. The new **A100-DDP-v2** benchmark requires **both A100s
-to train on every one of the ten tasks**. It is a new workload version, not a
-hardware-only rerun of the H20 matrix. Run **one 36,000-second agent attempt
+to train on every one of the ten tasks**. It starts a **new score matrix from
+zero**: H20 baselines, speedups and points are not used. Run **one
+36,000-second agent attempt
 per cell**; reference–candidate–reference timing is within that attempt.
 
 **Implementation status:** the published historical commands still use one
@@ -43,7 +44,7 @@ here. DSH/Antigravity need custom Harbor agents. An unavailable cell stays
 pending. A valid slow or incorrect attempt
 is a real result, not a reason to cherry-pick a different attempt.
 
-## Historical results and provenance
+## Archived H20 results and provenance (not part of A100-DDP-v2)
 
 The H20 snapshot has **60/60 entries labeled PASS**, including
 collaborator-reported speedups with no supplied raw Trace or independent
