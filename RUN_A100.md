@@ -55,10 +55,10 @@ benchmark version, not a repair of this matrix.
   crop, step count, batch, or GPU world size.
 - Install this repository at `/opt/rsi-tools/RSI-Science-Bench` so its probe is
   visible inside the private mount namespace. Provide
-  `/opt/conda/envs/torch-base/bin/python`. The H20 reference environment used
-  PyTorch 2.13.0, Transformers 4.57.1.post1 and NumPy 2.5.5; these are
-  provenance, **not** a validated A100 lockfile. Rebuild task dependencies
-  and record exact package, CUDA, driver and GPU versions before running.
+  `/opt/conda/envs/torch-base/bin/python`. Historical H20 package sets varied
+  by task and are **not** a validated A100 lockfile. Rebuild task dependencies
+  from the frozen workload requirements, then record exact package, CUDA,
+  driver and GPU versions before running.
   Protenix needs its own A100-compatible Python runtime, supplied as
   `--protenix-python` during workspace preparation.
 - Install and pin the historical harness versions: Codex CLI `0.171.0`,
