@@ -6,40 +6,38 @@ It spans ten tasks in protein modeling, molecular modeling, genomics and
 scientific ML. The historical H20 matrix has six fixed Model × Harness pairs.
 
 [Leaderboard](https://micky-li-hd.github.io/RSI-Science-Bench/) ·
-[A100 rerun handoff](RUN_A100.md) ·
+[Harbor first-user guide](HARBOR_FIRST_USER.md) ·
+[Historical direct-host A100 handoff](RUN_A100.md) ·
 [Historical snapshot](data/results.json)
 
-## A100 rerun: start here
+## External-user A100 rerun: start here
 
-The A100 experiment is a **new hardware track**, not an overwrite of the H20
-results. It needs one 8×A100 80 GB node for Protenix; the other nine tasks use
-one GPU each. Run **one 36,000-second agent attempt per Model × Harness × Task
-cell**. Reference–candidate–reference timings are inside that single attempt,
-not three independent agent attempts. Preserve failures and complete evidence.
+The requested public protocol is now **Harbor-first**: Harbor runs the agent
+and records its ATIF trajectory; a separate, network-disabled verifier checks
+the frozen scientific task. The new A100 track does not overwrite H20 results.
+Reserve two A100s per trial for the nine ordinary workloads. Their current
+training contracts normally use one of those cards. Frozen Protenix is an
+eight-GPU DDP exception: running it on two cards would create a new workload,
+not an exact rerun. Run **one 36,000-second agent attempt per cell**;
+reference–candidate–reference timing is within that attempt.
 
-1. Read [RUN_A100.md](RUN_A100.md) for the machine gate, six model/harness
-   routes, bundle requirements, isolation checks, calibration and commands.
-2. Clone this repo under `/opt/rsi-tools/RSI-Science-Bench`; the runnable
-   source is in [scripts/](scripts/). Alternatively, download
-   [a100-rerun-kit.tar.gz](a100-rerun-kit.tar.gz), verify it against
-   [a100-rerun-kit.sha256](a100-rerun-kit.sha256), and extract it at that path.
-   Both contain runner and contract code, but no credentials, checkpoints,
-   task fixtures or Traces.
-3. Obtain the reviewed `rsi-science-frozen-v1` bundle **privately** from the
-   organizer and verify its manifests. Cloning GitHub alone is **not enough**.
-4. Use a host-loopback relay supporting the **exact underlying model revisions**
-   and routes. The previously shared relay supports GPT-6.2 Astra and Gemini
-   4 Neon, not all six historical rows or Gemini 4 Hydrogen. Do not silently
-   substitute models or use the old AIHub key. Feed the relay token only via
-   stdin to the root supervisor.
-5. Calibrate two unchanged full-size controls per task on A100, then run every
-   cell from a clean workspace. The agent is isolated from other trials and
-   host secrets; a separate network-disabled verifier checks its candidate.
+1. Follow [HARBOR_FIRST_USER.md](HARBOR_FIRST_USER.md): verify the private
+   frozen bundle, pin an A100 scientific image, generate one private Harbor
+   task, run isolation/calibration checks, then one pilot agent trial.
+2. The task builder and verifier are inspectable in [scripts/](scripts/).
+   The older [RUN_A100.md](RUN_A100.md) and
+   [a100-rerun-kit.tar.gz](a100-rerun-kit.tar.gz) describe a **different
+   direct-host runner**, retained for provenance, not the default Harbor
+   protocol. Do not mix their trajectories or scores.
+3. Your own inference endpoint must support the **exact model revision**.
+   Do not use the old AIHub key. Keep credentials out of this public repo and
+   review ATIF traces before sharing them.
 
-If an endpoint, artifact or runtime is unavailable, record that cell as
-pending/infrastructure-blocked. A valid but slow or incorrect trial is a real
-result, not a reason to cherry-pick another attempt. A100 scores will be
-computed only from audited A100 evidence and shown separately.
+This is a **first-user release candidate, not a claim of 60/60 reproducibility**.
+The frozen data, pinned A100 image and external endpoint are not published
+here. DSH/Antigravity need custom Harbor agents; two-card Protenix needs a new
+version. An unavailable cell stays pending. A valid slow or incorrect attempt
+is a real result, not a reason to cherry-pick a different attempt.
 
 ## Historical results and provenance
 
