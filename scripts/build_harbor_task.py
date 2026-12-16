@@ -54,10 +54,10 @@ def main() -> None:
         parser.error("frozen Protenix is 8-GPU DDP; two GPUs require a new benchmark version")
     bundle = args.bundle.resolve(strict=True)
     destination = args.output.resolve()
-    public_checkout = ROOT.parent if ROOT.parent.name == "site-public-current" else ROOT.parent / "site-public-current"
+    source_checkout = ROOT.parent
     if (destination == Path("/") or destination.exists()
             or destination == bundle or bundle in destination.parents
-            or destination == public_checkout or public_checkout in destination.parents):
+            or destination == source_checkout or source_checkout in destination.parents):
         parser.error("--output must be a new, narrow private directory")
     subprocess.run([sys.executable, str(ROOT / "verify_frozen_bundle.py"),
                     "--source-root", str(bundle), "--projects", args.task], check=True)
