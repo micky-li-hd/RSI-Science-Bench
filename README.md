@@ -11,6 +11,12 @@ scientific ML. The historical H20 matrix has six fixed Model × Harness pairs.
 [Historical direct-host A100 handoff](RUN_A100.md) ·
 [Historical snapshot](data/results.json)
 
+**Task files, 2026-12-26:** [download the source handoff package](TASK_ASSETS.md).
+It contains all ten preserved task instructions, workloads and judges, plus
+pinned runtime source for ProteinMPNN and FNO and the ProteinMPNN two-rank
+functional pilot. Other assets are explicitly listed as missing. This is a
+source handoff, not the complete frozen bundle or a released A100-DDP-v2 matrix.
+
 ## External-user A100 rerun: start here
 
 The requested public protocol is **Harbor-first**: Harbor runs the agent and

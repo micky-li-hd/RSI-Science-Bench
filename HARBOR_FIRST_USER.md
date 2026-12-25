@@ -26,6 +26,12 @@ every failing prerequisite before the track is called reproducible.
 
 ## What is public, and what is private
 
+The [2026-12-26 source handoff](TASK_ASSETS.md) now supplies the preserved
+instructions, workloads and judges for ten tasks and pinned runtime source for
+ProteinMPNN/FNO. Its `TASK_STATUS.json` identifies the remaining missing assets.
+The complete `rsi-science-frozen-v1` mentioned below has not been delivered;
+do not assume an additional download or attachment already exists.
+
 This repository provides the task builder, frozen contract, separate verifier
 entry point and historical results. It does **not** contain the licensed
 frozen fixture bundle, a tested A100 scientific environment image, API

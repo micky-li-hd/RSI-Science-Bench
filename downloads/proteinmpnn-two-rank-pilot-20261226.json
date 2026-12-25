@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "world_size": 2,
+  "global_batch": 8,
+  "per_rank_batch": 4,
+  "warmup": 1,
+  "steps": 2,
+  "losses": [
+    3.3934192657470703,
+    3.221342086791992
+  ],
+  "state_sha256": "1945de1f5eff2f22918acd2e6ac4c1a7e01228c0d7197b5b522ecb2c99681cf4",
+  "rank_proofs": [
+    {
+      "rank": 0,
+      "local_rank": 0,
+      "device_index": 0,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "state_sha256": "1945de1f5eff2f22918acd2e6ac4c1a7e01228c0d7197b5b522ecb2c99681cf4",
+      "peak_memory_mib": 872.603515625
+    },
+    {
+      "rank": 1,
+      "local_rank": 1,
+      "device_index": 1,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "state_sha256": "1945de1f5eff2f22918acd2e6ac4c1a7e01228c0d7197b5b522ecb2c99681cf4",
+      "peak_memory_mib": 872.603515625
+    }
+  ],
+  "mean_step_seconds": 0.06631245277822018,
+  "window_seconds": 0.13262490555644035,
+  "torch": "2.7.1",
+  "cuda": "12.8"
+}
