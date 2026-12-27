@@ -1,5 +1,10 @@
 # A100 rerun scripts
 
+Missing task inputs: start with [`PUBLIC_ASSETS.md`](../PUBLIC_ASSETS.md) and
+`prepare_public_assets.py prepare/verify`. The fixed public release lock
+replaces waiting for the undelivered historical private bundle. Deployment-time
+downloads do not call an LLM, start a formal attempt or enable the DDP builder.
+
 The external-user Harbor path is documented in
 [`HARBOR_FIRST_USER.md`](../HARBOR_FIRST_USER.md). It uses
 `build_harbor_task.py` to make a **private** Harbor task from the verified
@@ -17,7 +22,7 @@ provenance runner, not a Harbor trajectory producer. Do not mix the tracks.
 The historical direct-host source here matches the checksumed
 `a100-rerun-kit.tar.gz` in the repo root. Start the new external-user track
 with Harbor, not that archive. Do not launch a model before verifying the
-private frozen bundle and unchanged controls per task.
+versioned frozen inputs and unchanged controls per task.
 
 `a100_tasks.json` freezes the ten verifier commands. `a100_models.json`
 freezes the six Model × Harness rows. `prepare_official_row.py` and

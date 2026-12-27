@@ -1,5 +1,10 @@
 # Task source handoff — 2026-12-26
 
+> **2026-12-27：缺文件请优先走 [公开资产重建流程](PUBLIC_ASSETS.md)。**
+> 该流程提供固定 commit/revision/大小/SHA-256 的下载和统一输入物化，不再要求
+> 朋友寻找一个尚未交付的 private 包。下面的小包仍保留为历史题面和源码依据；
+> 新生成的输入必须作为新版本冻结，不能冒充找回的 H20 fixture。
+
 [Download the source package](https://github.com/micky-li-hd/RSI-Science-Bench/raw/refs/heads/main/downloads/rsi-science-task-sources-20261226.tar.gz)
 · [SHA-256](https://github.com/micky-li-hd/RSI-Science-Bench/blob/main/downloads/rsi-science-task-sources-20261226.sha256)
 

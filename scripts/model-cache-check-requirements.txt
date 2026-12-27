@@ -1,0 +1,5 @@
+# Optional CPU checkpoint loadability check, separate from asset download.
+# Install in a dedicated venv; the check imports the locked Transformers source.
+tokenizers==0.22.0
+huggingface-hub==0.34.1
+safetensors==0.5.3

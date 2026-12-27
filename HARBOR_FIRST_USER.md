@@ -29,15 +29,17 @@ every failing prerequisite before the track is called reproducible.
 The [2026-12-26 source handoff](TASK_ASSETS.md) now supplies the preserved
 instructions, workloads and judges for ten tasks and pinned runtime source for
 ProteinMPNN/FNO. Its `TASK_STATUS.json` identifies the remaining missing assets.
-The complete `rsi-science-frozen-v1` mentioned below has not been delivered;
-do not assume an additional download or attachment already exists.
+The historical complete `rsi-science-frozen-v1` was not delivered or recovered.
+For the new setting, use [public input preparation](PUBLIC_ASSETS.md) instead:
+the deployment agent downloads locked official source/checkpoints/data and
+materializes one versioned fixture before any model trial. It need not obtain
+access to an unspecified private package.
 
 This repository provides the task builder, frozen contract, separate verifier
-entry point and historical results. It does **not** contain the licensed
-frozen fixture bundle, a tested A100 scientific environment image, API
-credentials or old raw Traces. The organizer must transfer
-`rsi-science-frozen-v1` privately. Verify its manifests with
-`scripts/verify_frozen_bundle.py` before doing anything else. The operator
+entry point and historical results. It does **not** contain a tested A100
+scientific environment image, API credentials or old raw Traces. Verify the new
+input directory with `scripts/prepare_public_assets.py verify`; its manifests
+also follow the existing `verify_frozen_bundle.py` format. The operator
 builds task-specific CUDA images, pins them by digest, records the full image
 recipe, driver/CUDA/Python/package inventory, and keeps those images unchanged
 for the matrix. Merely installing Harbor is not enough to provide scientific
@@ -65,11 +67,11 @@ ten-hour agent trial. Record those preflight artifacts privately.
 ```bash
 git clone https://github.com/micky-li-hd/RSI-Science-Bench.git
 cd RSI-Science-Bench
-python3 scripts/verify_frozen_bundle.py \
-  --source-root /private/rsi-science-frozen-v1 --projects proteinmpnn
+python3 scripts/prepare_public_assets.py verify \
+  --root /absolute/path/rsi-public-inputs-v2 --projects proteinmpnn
 python3 scripts/build_harbor_task.py \
   --task proteinmpnn \
-  --bundle /private/rsi-science-frozen-v1 \
+  --bundle /absolute/path/rsi-public-inputs-v2 \
   --output /private/harbor-tasks/proteinmpnn-a100 \
   --image 'REGISTRY/science-runtime@sha256:REPLACE_WITH_64_HEX_DIGEST' \
   --api-host relay.example.org --gpus 2
@@ -85,7 +87,8 @@ For each, inspect the verifier's `final.json`: `exact` must be true and
 `accepted` false. Preserve both job IDs, full outputs and A100 inventory.
 If either control differs, stop; do not loosen the numerical or noise gate.
 
-The generated task directory is **private** because it contains the fixture.
+Keep generated task/job directories operator-controlled: verifier integrity and
+trial isolation are required even when the upstream data itself is public.
 Its agent image sees a fresh candidate and the original task instruction; its
 separate verifier image contains an independently copied frozen reference and
 judge. Harbor transfers only declared candidate/report artifacts to the

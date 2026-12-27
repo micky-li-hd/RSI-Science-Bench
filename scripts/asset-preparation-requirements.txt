@@ -1,0 +1,12 @@
+# Install only in a dedicated deployment/preparation venv with existing torch.
+# The task imports its locked PyG source, not this environment's editable code.
+numpy==2.2.6
+scipy==1.15.3
+aiohttp==3.12.13
+fsspec==2025.5.1
+jinja2==3.1.6
+psutil==7.0.0
+pyparsing==3.2.3
+requests==2.32.4
+tqdm==4.67.1
+xxhash==3.5.0

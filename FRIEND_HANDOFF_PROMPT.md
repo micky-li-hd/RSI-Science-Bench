@@ -1,5 +1,10 @@
 # 给第一位外部复现者的交付说明与执行 Prompt
 
+> **2026-12-27 缺文件处理：** 不再等待 `rsi-science-frozen-v1`。先按
+> [PUBLIC_ASSETS.md](PUBLIC_ASSETS.md) 运行公开资产准备脚本。部署 Agent 可以
+> 联网下载所锁定的官方文件；正式被评测 Agent 不负责下载、选样本或改题。
+> 两卡任务放行仍是独立门槛，不因资产校验成功就变成正式 PASS。
+
 > **2026-12-26 实际交付更新：** 已提供[题目源码下载包与说明](TASK_ASSETS.md)，
 > 包含十题原始题面、workload 和 judge，以及 ProteinMPNN/FNO 的固定上游运行源码。
 > 完整 `rsi-science-frozen-v1` 尚未交付；这个名字不是另一个公开资源，
@@ -26,13 +31,21 @@ FRIEND_HANDOFF_PROMPT.md 和 scripts/a100_models.json。不要使用 H20 结果�
 题目拒绝是预期行为；不允许只把 CUDA_VISIBLE_DEVICES 改成 0,1 或删除
 READY_TWO_GPU_TASKS 检查来绕过。
 
-第一阶段：只做只读环境预检并报告。确认同一节点 2×A100 的型号/显存、驱动、
-NCCL、Docker+NVIDIA runtime、固定的 Harbor 版本、可到达的推理 endpoint、
-镜像 digest、以及私下交付的冻结 fixture bundle。分别运行
-scripts/verify_frozen_bundle.py 的哈希校验。缺一项就明确列出，不启动付费
-agent 试次，也不要用公开 GitHub 仓库替代私有 fixture。
+第一阶段：先读 PUBLIC_ASSETS.md，用 scripts/prepare_public_assets.py 的
+prepare/verify 准备公开输入。不要寻找额外的 private 包，也不要仅凭题目名
+自行重新选数据和训练目标。下载、CPU 预处理和缺失依赖修复属于部署工作，
+不启动付费 LLM，不计入 36,000 秒 Agent 优化试次。所有模型共用同一份物化目录、
+PUBLIC_ASSETS.lock.json 和每题 MANIFEST.sha256.json。Protenix 先按指南准备
+独立的预处理环境，再使用 --protenix-preprocess；未完成项必须保留，不得用
+空目录或随机构造的张量冒充完整训练输入。
 
-第二阶段：逐题把训练入口和独立 judge 改成真正的 2-rank DDP。冻结每题的
+接着做环境预检并报告。确认同一节点 2×A100 的型号/显存、驱动、
+NCCL、Docker+NVIDIA runtime、固定的 Harbor 版本、可到达的推理 endpoint、
+镜像 digest。对这次新物化的输入运行 prepare_public_assets.py verify，
+核验全部文件列表与哈希。缺一项就明确列出，不启动付费 agent 试次。
+
+第二阶段（仍需维护者实现/验收，不是要求第一位用户自行猜规则）：逐题把训练
+入口和独立 judge 改成真正的 2-rank DDP。冻结每题的
 global/per-rank batch、累积步数、更新次数、种子、数据顺序、精度、loss 归约、
 优化器/调度器；reference 和 candidate 必须完全同约。Protenix 必须重新
 设计 2-rank recipe、分片和 checkpoint 校验，不能沿用 8-rank 命令。
@@ -64,9 +77,10 @@ evidence-check.json、reward、两卡显存/利用率和失败日志。不要因
 未脱敏原始轨迹；不要把旧 H20 分数写入新 A100 榜单。
 ```
 
-## 朋友需要拿到的私有输入
+## 朋友需要准备的东西
 
-1. 经许可审查的冻结 fixture bundle 及其 SHA-256 manifest；公开仓库不含它。
+1. 按 PUBLIC_ASSETS.md 生成并统一冻结的公开输入目录与 SHA-256 manifest；
+   可以在部署阶段联网获取，也可以转移同版本离线 cache，不需要私有包权限。
 2. 与两张 A100 兼容、含科学依赖的镜像 digest 和构建配方。
 3. 他自己的推理 endpoint 和 secret 配置；不使用我们的旧 AIHub key。
 4. 具体要跑的 Model×Harness 路由可用性确认。DSH/Antigravity 需要自定义
@@ -81,11 +95,13 @@ nvidia-smi --query-gpu=index,name,memory.total,driver_version --format=csv,nohea
 docker info
 harbor --version
 python3 -m unittest -v scripts/test_harbor_verifier.py
-python3 scripts/verify_frozen_bundle.py \
-  --source-root /private/rsi-science-frozen-v1 --projects proteinmpnn
+python3 scripts/prepare_public_assets.py prepare \
+  --root /absolute/path/rsi-public-inputs-v2 --projects proteinmpnn fno
+python3 scripts/prepare_public_assets.py verify \
+  --root /absolute/path/rsi-public-inputs-v2 --projects proteinmpnn fno
 ```
 
-`/private/rsi-science-frozen-v1` 是示例路径，不是公开下载地址。上述测试
+`/absolute/path/rsi-public-inputs-v2` 替换为朋友集群的专用绝对路径。上述测试
 只验证 verifier 的结构检查；不能替代真实两卡 R-C-R、Harbor lint、隔离探针
 和 unchanged controls。当前版本运行 `build_harbor_task.py --task proteinmpnn`
 会拒绝，这表示新 setting 尚未放行，不是需要在朋友集群上关掉的错误。

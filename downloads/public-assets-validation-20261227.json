@@ -1,0 +1,171 @@
+{
+  "a100_ddp_released": false,
+  "date": "2026-12-27",
+  "formal_trials_started": 0,
+  "historical_recovery": false,
+  "input_bundle_id": "a6fe05bb969a825a1f25ffe17ea3da01d9a2f5b6b435891c160166d5fcfe18a6",
+  "input_preparation": {
+    "chemberta": {
+      "byte_differences_excluding_status": [],
+      "files": 2272,
+      "inputs_complete": true,
+      "manifest_sha256": "d44574d8c0c02765ad36042737411cb8bda2a685984e6ef5146f5c743c523590",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "esm2": {
+      "byte_differences_excluding_status": [],
+      "files": 2271,
+      "inputs_complete": true,
+      "manifest_sha256": "cf8e1162feb7f508352539ecc8f3ac84e181e3e0ffa523b699848c502d9ce9ca",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "fno": {
+      "byte_differences_excluding_status": [],
+      "files": 157,
+      "inputs_complete": true,
+      "manifest_sha256": "55569c6644c38e22b7dfbbbcdcbd85521f900b7a606218733f834bbf48cd4dcb",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "hyenadna": {
+      "byte_differences_excluding_status": [],
+      "files": 1961,
+      "inputs_complete": true,
+      "manifest_sha256": "aecd7bd3971a6426e6501da2359b827929ea9177ac9e5c6ca3b85a729e44d5b2",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "nucleotide_transformer": {
+      "byte_differences_excluding_status": [],
+      "files": 2273,
+      "inputs_complete": true,
+      "manifest_sha256": "a73ad4abf31a0edcb3f9bbd8aaade4c2b4ae9762bb1bc077248583eeede18cbf",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "proteinmpnn": {
+      "byte_differences_excluding_status": [],
+      "files": 34,
+      "inputs_complete": true,
+      "manifest_sha256": "248318ba3c9f2b0424bc3ad1b5e4fca017f398a7b01b0e52de00bb1cbbea45fe",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "protenix": {
+      "byte_differences_excluding_status": [],
+      "files": 205,
+      "inputs_complete": true,
+      "manifest_sha256": "7c9907f9a22adfd688a1e2d8df55d923a4a26316fc5218895ed6e11e3bc8a95e",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "pyg_qm9": {
+      "byte_differences_excluding_status": [],
+      "files": 677,
+      "inputs_complete": true,
+      "manifest_sha256": "f096ecc87c69eef5139306b1ea931aa005f95c45f2424303e4deda9ed3e2fb84",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "schnetpack_qm9": {
+      "byte_differences_excluding_status": [],
+      "files": 193,
+      "inputs_complete": true,
+      "manifest_sha256": "39273d1ebd13d99df4e80ca84e9646054b4437e3c0e08defa9162910b7ef6437",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    },
+    "torchmd_qm9": {
+      "byte_differences_excluding_status": [],
+      "files": 80,
+      "inputs_complete": true,
+      "manifest_sha256": "3c0f3664ae04134c6f2b5b2f6464757fc86a104433d2c3ebdc2dbd89d63367c6",
+      "manifest_verified": true,
+      "offline_reconstruction_complete": true
+    }
+  },
+  "limits": [
+    "Input preparation and CPU loadability only, not training equivalence or speedup.",
+    "No claim that the ten two-A100 workloads or Harbor isolation are released.",
+    "All model trials must share the same materialized inputs and manifests."
+  ],
+  "llm_api_calls": 0,
+  "lock_sha256": "2ddf169c77a790ce6cfa32ecd6404aa3347fceba89f703abf275059f22849bc3",
+  "model_cache_checks": {
+    "chemberta": {
+      "a100_ddp_released": false,
+      "cache_loadable": true,
+      "cpu_forward_finite": true,
+      "device": "cpu",
+      "formal_score": null,
+      "lock_sha256": "2ddf169c77a790ce6cfa32ecd6404aa3347fceba89f703abf275059f22849bc3",
+      "logits_shape": [
+        1,
+        26,
+        600
+      ],
+      "model_revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+      "project": "chemberta"
+    },
+    "esm2": {
+      "a100_ddp_released": false,
+      "cache_loadable": true,
+      "cpu_forward_finite": true,
+      "device": "cpu",
+      "formal_score": null,
+      "lock_sha256": "2ddf169c77a790ce6cfa32ecd6404aa3347fceba89f703abf275059f22849bc3",
+      "logits_shape": [
+        1,
+        64,
+        33
+      ],
+      "model_revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+      "project": "esm2"
+    },
+    "nucleotide_transformer": {
+      "a100_ddp_released": false,
+      "cache_loadable": true,
+      "cpu_forward_finite": true,
+      "device": "cpu",
+      "formal_score": null,
+      "lock_sha256": "2ddf169c77a790ce6cfa32ecd6404aa3347fceba89f703abf275059f22849bc3",
+      "logits_shape": [
+        1,
+        64,
+        4107
+      ],
+      "model_revision": "81b29e5786726d891dbf929404ef20adca5b36f1",
+      "project": "nucleotide_transformer"
+    }
+  },
+  "protenix_preprocessing": {
+    "crop_size": 384,
+    "indices_rows": 3,
+    "msa_mode": "query-only; no evolutionary search or fabricated homologues",
+    "num_tokens_before_training_crop": 437,
+    "pdb_id": "5sak",
+    "preparation_versions": {
+      "biotite": "1.4.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.1",
+      "rdkit": "2025.9.3",
+      "torch": "2.7.1"
+    },
+    "template_mode": "no external template search hits"
+  },
+  "release": "public-assets-v2-20261227",
+  "schema_version": 1,
+  "timezone": "Asia/Shanghai",
+  "unit_tests": {
+    "test_harbor_verifier.py": {
+      "passed": true,
+      "run": 7
+    },
+    "test_public_assets.py": {
+      "passed": true,
+      "run": 23
+    }
+  }
+}

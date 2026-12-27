@@ -1,0 +1,277 @@
+{
+  "a100_ddp_released": false,
+  "downloads": {
+    "5sak": {
+      "bytes": 873602,
+      "sha256": "b01623f2999b5e15aa597d4f8add557c5f89931dacba22147f218894fcd4cbe7",
+      "url": "https://files.rcsb.org/download/5SAK.cif"
+    },
+    "esol": {
+      "bytes": 96699,
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+      "url": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/delaney-processed.csv"
+    },
+    "model_chemberta_added_tokens.json": {
+      "bytes": 25,
+      "sha256": "2b0e66b84bd97bc08467f7a7c033cfd5a66c6335eb79779a144b50f8e7b2557d",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/added_tokens.json"
+    },
+    "model_chemberta_config.json": {
+      "bytes": 631,
+      "sha256": "b9ec477f76a173461741cb0f339b89661c9d9249af2f6a84df7593c3baede9b0",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/config.json"
+    },
+    "model_chemberta_merges.txt": {
+      "bytes": 52,
+      "sha256": "291976363a8a20ed148ff687cf3da54ada8ddbc99655fa876326f0ef28dbd6ad",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/merges.txt"
+    },
+    "model_chemberta_pytorch_model.bin": {
+      "bytes": 13734116,
+      "sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/pytorch_model.bin"
+    },
+    "model_chemberta_special_tokens_map.json": {
+      "bytes": 420,
+      "sha256": "23dbc119b7e11cb23d3c43b13004c5a4ab4e6530c7146e34fa1f9564856b5580",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/special_tokens_map.json"
+    },
+    "model_chemberta_tokenizer.json": {
+      "bytes": 8262,
+      "sha256": "1197005224bc8917f46f8d6fc360aec71c6626858966e167b2ff8af62214f814",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/tokenizer.json"
+    },
+    "model_chemberta_tokenizer_config.json": {
+      "bytes": 1271,
+      "sha256": "79919cd4b54bdf241f19956753e8a47b8b782eb4b38eec0e0254bd2434545abd",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/tokenizer_config.json"
+    },
+    "model_chemberta_vocab.json": {
+      "bytes": 6963,
+      "sha256": "0c9afbd534ab59fa51718c998027da0e7932293c9a51de03317d4c83d3fe48f6",
+      "url": "https://huggingface.co/DeepChem/ChemBERTa-77M-MLM/resolve/ed8a5374f2024ec8da53760af91a33fb8f6a15ff/vocab.json"
+    },
+    "model_esm2_README.md": {
+      "bytes": 1705,
+      "sha256": "462a2f24724e19c6be0efab926315c294a863c9a9770e2c8b3d859b2d81a07de",
+      "url": "https://huggingface.co/facebook/esm2_t12_35M_UR50D/resolve/6fbf070e65b0b7291e7bbcd451118c216cff79d8/README.md"
+    },
+    "model_esm2_config.json": {
+      "bytes": 778,
+      "sha256": "ae07364efa51e0fa1d81da3fe608f6d948abdbbb69785ba6e1df379a458e58ee",
+      "url": "https://huggingface.co/facebook/esm2_t12_35M_UR50D/resolve/6fbf070e65b0b7291e7bbcd451118c216cff79d8/config.json"
+    },
+    "model_esm2_model.safetensors": {
+      "bytes": 136008798,
+      "sha256": "e35647818e0e064351d4531ed480d225a002567b4b2b93ad3a9246d753150fc0",
+      "url": "https://huggingface.co/facebook/esm2_t12_35M_UR50D/resolve/6fbf070e65b0b7291e7bbcd451118c216cff79d8/model.safetensors"
+    },
+    "model_esm2_special_tokens_map.json": {
+      "bytes": 125,
+      "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1",
+      "url": "https://huggingface.co/facebook/esm2_t12_35M_UR50D/resolve/6fbf070e65b0b7291e7bbcd451118c216cff79d8/special_tokens_map.json"
+    },
+    "model_esm2_tokenizer_config.json": {
+      "bytes": 95,
+      "sha256": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad",
+      "url": "https://huggingface.co/facebook/esm2_t12_35M_UR50D/resolve/6fbf070e65b0b7291e7bbcd451118c216cff79d8/tokenizer_config.json"
+    },
+    "model_esm2_vocab.txt": {
+      "bytes": 93,
+      "sha256": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03",
+      "url": "https://huggingface.co/facebook/esm2_t12_35M_UR50D/resolve/6fbf070e65b0b7291e7bbcd451118c216cff79d8/vocab.txt"
+    },
+    "model_nucleotide_transformer_README.md": {
+      "bytes": 6339,
+      "sha256": "e526d7b98f106bc2ca9ba73fa166ff5fd62853812e9757a6692eeedf25e42923",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/README.md"
+    },
+    "model_nucleotide_transformer_config.json": {
+      "bytes": 1064,
+      "sha256": "e20f497248c7cb264c7cd4582dbcfd52dc4cbf74a97fc711559b8c8f71c635db",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/config.json"
+    },
+    "model_nucleotide_transformer_esm_config.py": {
+      "bytes": 14876,
+      "sha256": "a44e859baa08465ecdcd76b0a73f6e4fe011245a212931c403de1149ae9613ec",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/esm_config.py"
+    },
+    "model_nucleotide_transformer_model.safetensors": {
+      "bytes": 223642688,
+      "sha256": "17e75af297556ea56828716d8aa539e8f12b8b625547204b74171ab91aa33569",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/model.safetensors"
+    },
+    "model_nucleotide_transformer_modeling_esm.py": {
+      "bytes": 58205,
+      "sha256": "f2b003f45d2fa4f94e92d8bbef927b719dfdd7ab7c7a95743daa2b10ab140cb3",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/modeling_esm.py"
+    },
+    "model_nucleotide_transformer_special_tokens_map.json": {
+      "bytes": 101,
+      "sha256": "d6dc30bf018166daab248b0abf7efda6fd1b1e0a2d1bee5b31b23db2ebdaee77",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/special_tokens_map.json"
+    },
+    "model_nucleotide_transformer_tokenizer_config.json": {
+      "bytes": 129,
+      "sha256": "253d338919eba938e50b776f3243cc739462c207fe64e3d2e81cc5e681bee45b",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/tokenizer_config.json"
+    },
+    "model_nucleotide_transformer_vocab.txt": {
+      "bytes": 28718,
+      "sha256": "c00e0ad166d6ab3f7540ebc92270392e581bb3106763412f29034b49323e1052",
+      "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-50m-multi-species/resolve/81b29e5786726d891dbf929404ef20adca5b36f1/vocab.txt"
+    },
+    "mouse": {
+      "bytes": 983476,
+      "sha256": "8b6a1fd2e943eae6ea7d05953ccfafe7843a9445397cb163ff9f499bab56b82a",
+      "url": "https://zenodo.org/records/16605299/files/dummy_mouse_enhancers_ensembl_v0.zip?download=1"
+    },
+    "protein_sequences": {
+      "bytes": 18893,
+      "sha256": "6f87bcc76c15998bae262fd34c5e94dadaf8097aba75940ead4f48f9d419aa20",
+      "url": "https://rest.uniprot.org/uniprotkb/search?query=%28reviewed%3Atrue%29%20AND%20%28organism_id%3A9606%29&format=fasta&size=64&sort=accession%20asc"
+    },
+    "protenix_common": {
+      "bytes": 475085654,
+      "sha256": "08ea594f429df35494c062e3dfcacaf48fa761e4ea4a8bcb6d5107d211e64dbd",
+      "url": "https://protenix.tos-cn-beijing.volces.com/common.tar.gz"
+    },
+    "qm9": {
+      "bytes": 56610197,
+      "sha256": "21feb47bd6bd8fb4afb8644a354a983f5c4ed25a0cdc79781da2f82c7026bc07",
+      "url": "https://data.pyg.org/datasets/qm9_v3.zip"
+    },
+    "source_fno": {
+      "bytes": 17333765,
+      "sha256": "e16bc2b8eedd292c6ffcabf3644452724958a0784de8b2835ee9921a8f5bd994",
+      "url": "https://codeload.github.com/neuraloperator/neuraloperator/tar.gz/a6648eeeb60fe0837f2d7d021517a945a159a0c8"
+    },
+    "source_hyenadna": {
+      "bytes": 12701687,
+      "sha256": "2ff50856c32d4921fcf04bd24a474c953d96240c159c59b39e5dbd4fe1696c13",
+      "url": "https://codeload.github.com/HazyResearch/hyena-dna/tar.gz/d553021b483b82980aa4b868b37ec2d4332e198a"
+    },
+    "source_proteinmpnn": {
+      "bytes": 88125372,
+      "sha256": "2e11f385074facb06e12496acde80756b34504f0f70bf78714fb07fe9244f398",
+      "url": "https://codeload.github.com/dauparas/ProteinMPNN/tar.gz/8907e6671bfbfc92303b5f79c4b5e6ce47cdef57"
+    },
+    "source_protenix": {
+      "bytes": 60096188,
+      "sha256": "d82edd27ce2fc8d4c2b7265ca8bd93421762e2e742c8dda4092ecc011d743da9",
+      "url": "https://codeload.github.com/bytedance/Protenix/tar.gz/85767b811c40ed46e73a9b39519cf6bfca8701ba"
+    },
+    "source_pyg": {
+      "bytes": 4265567,
+      "sha256": "745cd7819698244c6c342dd696726522b75338c66e40bc2ad9dca718975d275d",
+      "url": "https://codeload.github.com/pyg-team/pytorch_geometric/tar.gz/d1f2f8642387b6e0563d6aee227c39130746c738"
+    },
+    "source_schnetpack": {
+      "bytes": 17092369,
+      "sha256": "017c6fcdb4b229d20ebfcd29c543c11c32e9f5d7ab300fff16e3fd02c6d794f8",
+      "url": "https://codeload.github.com/atomistic-machine-learning/schnetpack/tar.gz/69d26f3842a012f1f1e461ad7f1984d353843c8d"
+    },
+    "source_torchmd": {
+      "bytes": 20846904,
+      "sha256": "5fcea4bb02795913c5325a69c7d7b779038c059d72b025ba36fae491b2abc301",
+      "url": "https://codeload.github.com/torchmd/torchmd-net/tar.gz/93de4eb9922fc7a1e9ac1ea6f33c842102937dcc"
+    },
+    "source_transformers": {
+      "bytes": 19419518,
+      "sha256": "f0febe3ca91b172f139826d0f288a3e825eed51c47a868d909353a4c7d98f43e",
+      "url": "https://codeload.github.com/huggingface/transformers/tar.gz/8cb5963cc22174954e7dca2c0a3320b7dc2f4edc"
+    },
+    "task_sources": {
+      "bytes": 8788717,
+      "sha256": "3b41ea44c75e58f049a337253479706071a409ecd8cebf352f1aec0ca193b31b",
+      "url": "https://raw.githubusercontent.com/micky-li-hd/RSI-Science-Bench/6ee49037f75d0518aac508a3cc9550703699363f/downloads/rsi-science-task-sources-20261226.tar.gz"
+    }
+  },
+  "historical_recovery": false,
+  "models": {
+    "chemberta": {
+      "files": {
+        "added_tokens.json": "model_chemberta_added_tokens.json",
+        "config.json": "model_chemberta_config.json",
+        "merges.txt": "model_chemberta_merges.txt",
+        "pytorch_model.bin": "model_chemberta_pytorch_model.bin",
+        "special_tokens_map.json": "model_chemberta_special_tokens_map.json",
+        "tokenizer.json": "model_chemberta_tokenizer.json",
+        "tokenizer_config.json": "model_chemberta_tokenizer_config.json",
+        "vocab.json": "model_chemberta_vocab.json"
+      },
+      "repository": "DeepChem/ChemBERTa-77M-MLM",
+      "revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff"
+    },
+    "esm2": {
+      "files": {
+        "README.md": "model_esm2_README.md",
+        "config.json": "model_esm2_config.json",
+        "model.safetensors": "model_esm2_model.safetensors",
+        "special_tokens_map.json": "model_esm2_special_tokens_map.json",
+        "tokenizer_config.json": "model_esm2_tokenizer_config.json",
+        "vocab.txt": "model_esm2_vocab.txt"
+      },
+      "repository": "facebook/esm2_t12_35M_UR50D",
+      "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8"
+    },
+    "nucleotide_transformer": {
+      "files": {
+        "README.md": "model_nucleotide_transformer_README.md",
+        "config.json": "model_nucleotide_transformer_config.json",
+        "esm_config.py": "model_nucleotide_transformer_esm_config.py",
+        "model.safetensors": "model_nucleotide_transformer_model.safetensors",
+        "modeling_esm.py": "model_nucleotide_transformer_modeling_esm.py",
+        "special_tokens_map.json": "model_nucleotide_transformer_special_tokens_map.json",
+        "tokenizer_config.json": "model_nucleotide_transformer_tokenizer_config.json",
+        "vocab.txt": "model_nucleotide_transformer_vocab.txt"
+      },
+      "repository": "InstaDeepAI/nucleotide-transformer-v2-50m-multi-species",
+      "revision": "81b29e5786726d891dbf929404ef20adca5b36f1"
+    }
+  },
+  "release": "public-assets-v2-20261227",
+  "schema_version": 1,
+  "sources": {
+    "fno": {
+      "commit": "a6648eeeb60fe0837f2d7d021517a945a159a0c8",
+      "download": "source_fno",
+      "repository": "neuraloperator/neuraloperator"
+    },
+    "hyenadna": {
+      "commit": "d553021b483b82980aa4b868b37ec2d4332e198a",
+      "download": "source_hyenadna",
+      "repository": "HazyResearch/hyena-dna"
+    },
+    "proteinmpnn": {
+      "commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+      "download": "source_proteinmpnn",
+      "repository": "dauparas/ProteinMPNN"
+    },
+    "protenix": {
+      "commit": "85767b811c40ed46e73a9b39519cf6bfca8701ba",
+      "download": "source_protenix",
+      "repository": "bytedance/Protenix"
+    },
+    "pyg": {
+      "commit": "d1f2f8642387b6e0563d6aee227c39130746c738",
+      "download": "source_pyg",
+      "repository": "pyg-team/pytorch_geometric"
+    },
+    "schnetpack": {
+      "commit": "69d26f3842a012f1f1e461ad7f1984d353843c8d",
+      "download": "source_schnetpack",
+      "repository": "atomistic-machine-learning/schnetpack"
+    },
+    "torchmd": {
+      "commit": "93de4eb9922fc7a1e9ac1ea6f33c842102937dcc",
+      "download": "source_torchmd",
+      "repository": "torchmd/torchmd-net"
+    },
+    "transformers": {
+      "commit": "8cb5963cc22174954e7dca2c0a3320b7dc2f4edc",
+      "download": "source_transformers",
+      "repository": "huggingface/transformers"
+    }
+  }
+}

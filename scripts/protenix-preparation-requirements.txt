@@ -1,0 +1,13 @@
+# CPU input preparation only; NOT the complete Protenix training environment.
+-r asset-preparation-requirements.txt
+biotite==1.4.0
+rdkit==2025.9.3
+pandas==2.3.1
+ml_collections==1.1.0
+biopython==1.85
+gemmi==0.6.7
+pdbeccdutils==1.0.0
+scikit-learn==1.7.1
+networkx==3.5
+fair-esm==2.0.0
+optree==0.17.0

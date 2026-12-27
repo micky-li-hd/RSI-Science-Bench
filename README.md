@@ -11,6 +11,12 @@ scientific ML. The historical H20 matrix has six fixed Model × Harness pairs.
 [Historical direct-host A100 handoff](RUN_A100.md) ·
 [Historical snapshot](data/results.json)
 
+**Missing files? Start with [public asset preparation](PUBLIC_ASSETS.md).**
+The deployment agent can now fetch checksum-locked official source, public
+checkpoints and data, then materialize one shared input release. No old H20
+machine, private package, API key or LLM call is required for this step.
+This is input preparation, not permission to start scored A100 trials.
+
 **Task files, 2026-12-26:** [download the source handoff package](TASK_ASSETS.md).
 It contains all ten preserved task instructions, workloads and judges, plus
 pinned runtime source for ProteinMPNN and FNO and the ProteinMPNN two-rank
@@ -48,8 +54,10 @@ its structural negative tests are in `scripts/test_harbor_verifier.py`.
 
 This is a **design and work-in-progress implementation, not a runnable v2
 release or a claim of 60/60 reproducibility**.
-The frozen data, pinned A100 image and external endpoint are not published
-here. DSH/Antigravity need custom Harbor agents. An unavailable cell stays
+Public input acquisition and materialization are now described in
+[PUBLIC_ASSETS.md](PUBLIC_ASSETS.md); the old complete historical frozen bundle
+was not recovered. A pinned A100 image and external endpoint still require
+validation. DSH/Antigravity need custom Harbor agents. An unavailable cell stays
 pending. A valid slow or incorrect attempt
 is a real result, not a reason to cherry-pick a different attempt.
 
